@@ -1,0 +1,17 @@
+# Generated previews and test artifacts
+preview/
+blender_tools/preview/
+blender_tools/_test/
+blender_tools/_t2_*.glb
+blender_tools/three_viewer.html
+
+# Python and build outputs
+__pycache__/
+*.py[cod]
+*.log
+blender_tools/output/*.glb
+blender_tools/output/gltf/
+blender_tools/outputgz/
+
+# OS metadata
+.DS_Store
