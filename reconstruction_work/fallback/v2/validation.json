@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "file": "/tmp/campus_diag/v2_fixed_aligned.glb",
+  "checks": {
+    "glb_header": true,
+    "mesh_counts": true,
+    "finite_vertices": true,
+    "valid_bounds": true,
+    "face_indices": true,
+    "sha256_computed": true,
+    "main_component": true,
+    "floating_debris": true,
+    "nondegenerate_faces": true,
+    "grounded": true
+  },
+  "size_bytes": 4014428,
+  "sha256": "5abed52dc0a94f35498ba0c1fe397b1ae1702cb6f11b4b7b873ae695db1a9c57",
+  "container": {
+    "magic": "glTF",
+    "version": 2,
+    "declared_length": 4014428,
+    "actual_length": 4014428,
+    "json_chunk_type": 1313821514,
+    "asset": {
+      "version": "2.0",
+      "generator": "https://github.com/mikedh/trimesh"
+    },
+    "mesh_count": 1,
+    "accessor_count": 3,
+    "bin_chunk_type": 5130562,
+    "bin_chunk_length": 4013176,
+    "chunk_count": 2
+  },
+  "metrics": {
+    "mesh_count": 1,
+    "vertex_count": 100288,
+    "face_count": 200714,
+    "bounds_min": [
+      -89.2628499267279,
+      0.0,
+      -56.365998248458375
+    ],
+    "bounds_max": [
+      11.922625695325472,
+      97.48196411132812,
+      44.4171133111907
+    ],
+    "bounds_extent": [
+      101.18547562205336,
+      97.48196411132812,
+      100.78311155964907
+    ],
+    "finite_vertices": true
+  },
+  "components": {
+    "total_faces": 200714,
+    "largest_component_faces": 200714,
+    "main_component_ratio": 1.0,
+    "component_count": 1,
+    "small_component_threshold_faces": 200,
+    "small_component_count": 0,
+    "small_component_faces": 0,
+    "small_component_face_ratio": 0.0,
+    "degenerate_faces": 0,
+    "degenerate_face_ratio": 0.0
+  },
+  "grounding": {
+    "minimum_y": 0.0,
+    "tolerance": 0.3458234773956684
+  },
+  "reference_scale": {
+    "reference": "/workspace/campus_v150.glb",
+    "reference_extent": [
+      275.1926727294922,
+      97.48196411132812,
+      169.37999725341797
+    ],
+    "extent": [
+      101.18547562205336,
+      97.48196411132812,
+      100.78311155964907
+    ],
+    "relative_deviation": [
+      0.6323104295675914,
+      0.0,
+      0.4049881143352342
+    ],
+    "thresholds": [
+      0.7,
+      0.35,
+      0.7
+    ]
+  },
+  "status": "success",
+  "errors": []
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "source": "v2",
+  "model": "/workspace/reconstruction_work/v2/sparse/sparse/0",
+  "model_sha256": {
+    "cameras.bin": "fdd54dcd951b63e0a0544aed0807faa7f7c843f6e84827acb6d48f54b670a74c",
+    "images.bin": "535267c5bda8247ead88b56eb4150c3dc225f4f7bbd2289f54d802d3dbfe873f",
+    "points3D.bin": "318376ca0443061716e2509bb483cafdbe742f66e7717a9c425ad3e27cf5da4e"
+  },
+  "output": "/tmp/campus_diag/v2_sparse_mesh_fixed2.glb",
+  "output_sha256": "e040ab5f8148f1351fb9b6795c06f019428f10626ad0dd489ac2e597d4d4d2bb",
+  "size_bytes": 4014188,
+  "settings": {
+    "poisson_depth": 10,
+    "normal_neighbors": 20,
+    "outlier_distance_percentile": 99.5,
+    "outlier_distance_multiplier": 1.1,
+    "coordinate_convention": "COLMAP X-right/Y-down/Z-forward converted to glTF Y-up with diag(1,-1,-1)",
+    "normal_orientation": "local PCA normals flipped toward observed camera centers"
+  },
+  "component_filter": {
+    "components_before": 157,
+    "components_kept": 1,
+    "largest_component_faces": 200714,
+    "minimum_component_faces": 2007,
+    "faces_removed": 4902
+  },
+  "input_points": 38989,
+  "removed_outliers": 139,
+  "mesh_points": 38850,
+  "metrics": {
+    "mesh_count": 1,
+    "vertex_count": 100288,
+    "face_count": 200714,
+    "bounds_min": [
+      -4.027986526489258,
+      -6.94050407409668,
+      -6.014293670654297
+    ],
+    "bounds_max": [
+      4.185630798339844,
+      -0.1579742431640625,
+      -0.1060943603515625
+    ],
+    "bounds_extent": [
+      8.213617324829102,
+      6.782529830932617,
+      5.908199310302734
+    ],
+    "finite_vertices": true
+  }
+}
