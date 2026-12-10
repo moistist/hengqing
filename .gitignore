@@ -17,7 +17,6 @@ blender_tools/outputgz/
 reconstruction_work/**/frames/
 reconstruction_work/**/undistorted/
 reconstruction_work/**/attempts/
-reconstruction_work/**/database.db
 reconstruction_work/**/*.ply
 reconstruction_work/models/
 reconstruction_work/smoke/
