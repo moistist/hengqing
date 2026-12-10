@@ -13,5 +13,13 @@ blender_tools/output/*.glb
 blender_tools/output/gltf/
 blender_tools/outputgz/
 
+# Reconstructable intermediates; durable stage checkpoints remain tracked
+reconstruction_work/**/frames/
+reconstruction_work/**/undistorted/
+reconstruction_work/**/attempts/
+reconstruction_work/**/database.db
+reconstruction_work/**/*.ply
+reconstruction_work/models/
+
 # OS metadata
 .DS_Store

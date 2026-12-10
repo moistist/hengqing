@@ -1,2 +1,4 @@
 source_videos/VID20261203175322.mp4 filter=lfs diff=lfs merge=lfs -text
 campus_reconstructed.glb filter=lfs diff=lfs merge=lfs -text
+reconstruction_work/**/*.bin filter=lfs diff=lfs merge=lfs -text
+reconstruction_work/**/*.glb filter=lfs diff=lfs merge=lfs -text
