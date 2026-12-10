@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import sqlite3
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--matching", choices=("exhaustive",), default="exhaustive")
+    parser.add_argument("--relaxed-gates", action="store_true", help="Allow tiny smoke reconstructions with limited cross-source evidence")
     parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
 
@@ -41,6 +43,29 @@ def image_source(name: str) -> str:
     return name.split("__", 1)[0]
 
 
+def best_cross_source_pairs(database_path: Path, limit: int = 5) -> list[tuple[int, int]]:
+    connection = sqlite3.connect(str(database_path))
+    try:
+        image_names = dict(connection.execute("SELECT image_id, name FROM images"))
+        candidates: list[tuple[int, int, int]] = []
+        for pair_id, rows in connection.execute(
+            "SELECT pair_id, rows FROM two_view_geometries WHERE rows > 0"
+        ):
+            first_id = int(pair_id) // 2147483647
+            second_id = int(pair_id) % 2147483647
+            first = image_names.get(first_id)
+            second = image_names.get(second_id)
+            if first is None or second is None or image_source(first) == image_source(second):
+                continue
+            candidates.append((int(rows), first_id, second_id))
+    finally:
+        connection.close()
+    candidates.sort(reverse=True)
+    if not candidates:
+        raise RuntimeError("No verified cross-source image pair is available for joint mapping")
+    return [(first_id, second_id) for _, first_id, second_id in candidates[:limit]]
+
+
 def cross_source_statistics(
     database_path: Path,
     reconstruction: pycolmap.Reconstruction,
@@ -53,22 +78,25 @@ def cross_source_statistics(
         if len(sources) > 1:
             cross_tracks += 1
 
-    database = pycolmap.Database.open(str(database_path))
+    connection = sqlite3.connect(str(database_path))
     try:
-        image_names = {image.image_id: image.name for image in database.read_all_images()}
-        pairs, matches = database.read_all_matches()
+        image_names = dict(connection.execute("SELECT image_id, name FROM images"))
         cross_pairs = 0
         cross_matches = 0
-        for pair, pair_matches in zip(pairs, matches):
-            first = image_names.get(int(pair[0]))
-            second = image_names.get(int(pair[1]))
+        for pair_id, rows in connection.execute(
+            "SELECT pair_id, rows FROM two_view_geometries WHERE rows > 0"
+        ):
+            first_id = int(pair_id) // 2147483647
+            second_id = int(pair_id) % 2147483647
+            first = image_names.get(first_id)
+            second = image_names.get(second_id)
             if first is None or second is None:
                 continue
-            if image_source(first) != image_source(second) and len(pair_matches):
+            if image_source(first) != image_source(second):
                 cross_pairs += 1
-                cross_matches += int(len(pair_matches))
+                cross_matches += int(rows)
     finally:
-        database.close()
+        connection.close()
 
     return {
         "expected_frames_by_source": expected_by_source,
@@ -164,34 +192,62 @@ def main() -> None:
     )
 
     attempts: list[dict[str, Any]] = []
+    pair_candidates = best_cross_source_pairs(database_path)
     best: tuple[int, pycolmap.Reconstruction] | None = None
     best_path: Path | None = None
     best_attempt_name: str | None = None
     for name, relaxed in (("initial", False), ("relaxed", True)):
-        mapping_path = attempt_root / name / "sparse"
-        mapping_path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            models, summaries = run_mapping(
-                database_path,
-                frames_dir,
-                mapping_path,
-                args.threads,
-                relaxed,
-                multiple_models=False,
-            )
-            attempts.append({"stage": name, "status": "ok", "relaxed_mapping": relaxed, "models": summaries})
-            candidate = choose_model(models)
-            if candidate is not None:
-                model_id, reconstruction = candidate
-                score = (reconstruction.num_reg_images(), reconstruction.num_points3D())
-                if best is None or score > (best[1].num_reg_images(), best[1].num_points3D()):
-                    best = candidate
-                    best_path = mapping_path / str(model_id)
-                    best_attempt_name = name
-        except Exception as exc:
-            attempts.append({"stage": name, "status": "error", "relaxed_mapping": relaxed, "error": str(exc)})
-        if best is not None and best[1].num_reg_images() >= max(2, int(len(frames) * 0.7)):
-            break
+        for pair_index, initial_pair in enumerate(pair_candidates[:3] + [None]):
+            mapping_path = attempt_root / f"{name}_{pair_index}" / "sparse"
+            mapping_path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                models, summaries = run_mapping(
+                    database_path,
+                    frames_dir,
+                    mapping_path,
+                    args.threads,
+                    relaxed,
+                    multiple_models=False,
+                    initial_pair=initial_pair,
+                )
+                attempts.append(
+                    {
+                        "stage": f"{name}_{pair_index}",
+                        "status": "ok",
+                        "relaxed_mapping": relaxed,
+                        "initial_pair": initial_pair,
+                        "models": summaries,
+                    }
+                )
+                candidate = choose_model(models)
+                if candidate is not None:
+                    model_id, reconstruction = candidate
+                    sources = {image_source(image.name) for image in reconstruction.images.values() if image.has_pose}
+                    score = (len(sources), reconstruction.num_reg_images(), reconstruction.num_points3D())
+                    if best is None or score > (
+                        len({image_source(image.name) for image in best[1].images.values() if image.has_pose}),
+                        best[1].num_reg_images(),
+                        best[1].num_points3D(),
+                    ):
+                        best = candidate
+                        best_path = mapping_path / str(model_id)
+                        best_attempt_name = f"{name}_{pair_index}"
+                    if len(sources) == len(expected_by_source):
+                        break
+            except Exception as exc:
+                attempts.append(
+                    {
+                        "stage": f"{name}_{pair_index}",
+                        "status": "error",
+                        "relaxed_mapping": relaxed,
+                        "initial_pair": initial_pair,
+                        "error": str(exc),
+                    }
+                )
+        if best is not None:
+            best_sources = {image_source(image.name) for image in best[1].images.values() if image.has_pose}
+            if len(best_sources) == len(expected_by_source) and best[1].num_reg_images() >= max(2, int(len(frames) * 0.7)):
+                break
 
     if best is None or best_path is None:
         report = {
@@ -210,10 +266,13 @@ def main() -> None:
     reconstruction = best[1]
     statistics = cross_source_statistics(database_path, reconstruction, dict(expected_by_source))
     coverage_ok = all(
-        statistics["registered_frames_by_source"].get(source, 0) >= max(2, int(count * 0.7))
+        statistics["registered_frames_by_source"].get(source, 0)
+        >= (1 if args.relaxed_gates else max(2, int(count * 0.7)))
         for source, count in expected_by_source.items()
     )
-    if not coverage_ok or statistics["cross_source_verified_pairs"] < 10 or statistics["cross_source_tracks"] < 50:
+    minimum_pairs = 1 if args.relaxed_gates else 10
+    minimum_tracks = 5 if args.relaxed_gates else 50
+    if not coverage_ok or statistics["cross_source_verified_pairs"] < minimum_pairs or statistics["cross_source_tracks"] < minimum_tracks:
         report = {
             "schema_version": 2,
             "status": "failed",

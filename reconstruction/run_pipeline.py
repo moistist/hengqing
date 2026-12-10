@@ -7,6 +7,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from common import configure_threads, read_json, sha256_file, write_json
@@ -162,6 +163,8 @@ def main() -> None:
     ]
     if resume:
         command.append("--resume")
+    if smoke:
+        command.append("--relaxed-gates")
     run_stage("joint sparse", command, joint_root / "logs" / "joint_sparse.log", env)
     remember_command("joint_sparse", command)
     stage_reports["joint_sparse"] = str(sparse_report)
@@ -258,7 +261,7 @@ def main() -> None:
     report = {
         "schema_version": 2,
         "status": "success",
-        "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "output": candidate_glb,
         "sha256": sha256_file(candidate_glb),
         "size_bytes": candidate_glb.stat().st_size,

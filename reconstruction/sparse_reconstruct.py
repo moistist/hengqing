@@ -109,8 +109,13 @@ def run_mapping(
     threads: int,
     relaxed: bool,
     multiple_models: bool = True,
+    initial_pair: tuple[int, int] | None = None,
 ) -> tuple[dict[int, pycolmap.Reconstruction], dict[str, Any]]:
     options = configure_mapping(threads, relaxed, multiple_models=multiple_models)
+    if initial_pair is not None:
+        options.init_image_id1 = int(initial_pair[0])
+        options.init_image_id2 = int(initial_pair[1])
+        options.init_num_trials = 1
     options.image_path = frames_dir
     models = pycolmap.incremental_mapping(str(database_path), str(frames_dir), str(output_path), options)
     summaries = {int(model_id): reconstruction_summary(model) for model_id, model in models.items()}

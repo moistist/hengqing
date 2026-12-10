@@ -118,23 +118,23 @@ git lfs pull
 
 ## 重新生成实拍重建模型
 
-重建脚本位于 `reconstruction/`，按顺序执行视频抽帧、COLMAP 稀疏重建、Poisson 网格化、参考模型对齐、合并、校验和 CPU 预览。默认使用稀疏点云直接网格化；`--mesh-source dense` 可启用 Depth Anything V2 相对深度与稀疏几何引导的稠密回退流程。依赖版本见 `reconstruction/requirements.txt`。
+重建脚本位于 `reconstruction/`，默认将两段视频的抽帧合并为一个联合 COLMAP 工程，执行跨视频 exhaustive matching、一次稀疏重建、一次 Poisson 网格化、坐标转正、接地与参考尺度对齐、语义校验和 CPU 四视图预览。`--mesh-source dense` 可启用 Depth Anything V2 相对深度与稀疏几何引导的稠密回退流程。依赖版本见 `reconstruction/requirements.txt`。
 
 ```bash
 python3 -m pip install -r reconstruction/requirements.txt
 python3 reconstruction/run_pipeline.py --work-root /workspace/reconstruction_work --threads 2
+# 结构和视觉检查通过后，原子替换正式模型与报告
+python3 reconstruction/run_pipeline.py --work-root /workspace/reconstruction_work --threads 2 --publish
 ```
 
 正式输出：
 
 - `campus_reconstructed.glb`：网站「实拍重建」模式加载的模型
-- `reconstruction_report.json`：来源视频、网格来源、网格指标、对齐、SHA256 与校验信息
-- `campus_preview.png`：1280×800 的确定性 CPU 预览图
-- `validation.json`：GLB 容器、顶点、面索引、有限坐标与边界校验
+- `reconstruction_report.json`：联合 SfM、跨源匹配、网格、对齐、SHA256 与校验信息
+- `campus_preview.png`：1280×800 的确定性 CPU 等轴预览图
+- `validation.json`：GLB 结构、主连通组件、悬浮碎块、退化面、接地与参考尺度校验
 
-当前正式模型由两段视频各 60 帧的稀疏重建融合而成，共 2 个网格、355,052 个顶点、713,874 个三角面，文件大小 14,249,548 字节（约 13.6 MiB），SHA256 为 `90840a720de2b0dc967c23be12597c015d042c28f4a228aa239a30c7a47c4506`。
-
-`reconstruction_work/` 保存可恢复的稀疏模型、网格和阶段报告，关键二进制文件由 Git LFS 跟踪；抽帧图片、数据库、点云和日志可重新生成，已由 `.gitignore` 排除。每个阶段完成后应提交并推送检查点，避免容器失效导致重复计算。重建仅提供相对尺度，未做物理标定；稀疏 Poisson 表面仍可能保留噪声、孔洞和离群碎块。
+`reconstruction_work/joint/` 保存联合抽帧清单、稀疏模型、网格、对齐报告和四视图预览；关键二进制文件由 Git LFS 跟踪，抽帧图片、数据库、点云和日志可重新生成。候选模型默认只写入 `reconstruction_work/joint/final/`，必须显式加 `--publish` 才会替换网站正式文件。每个阶段完成后应提交并推送检查点，避免容器失效导致重复计算。重建仅提供相对尺度，未做物理标定；稀疏 Poisson 表面仍可能保留噪声、孔洞和细节损失。
 
 ## 包体积策略
 
