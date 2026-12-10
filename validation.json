@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "file": "/workspace/campus_reconstructed.glb",
+  "checks": {
+    "glb_header": true,
+    "mesh_counts": true,
+    "finite_vertices": true,
+    "valid_bounds": true,
+    "face_indices": true,
+    "sha256_computed": true
+  },
+  "size_bytes": 7168824,
+  "sha256": "26e3a514a1062bffcd1e07a87a486468fd94a66d5d3f35b2ce2686c9f74ccc3b",
+  "container": {
+    "magic": "glTF",
+    "version": 2,
+    "declared_length": 7168824,
+    "actual_length": 7168824,
+    "json_chunk_type": 1313821514,
+    "asset": {
+      "version": "2.0",
+      "generator": "https://github.com/mikedh/trimesh"
+    },
+    "mesh_count": 2,
+    "accessor_count": 6,
+    "bin_chunk_type": 5130562,
+    "bin_chunk_length": 7166604,
+    "chunk_count": 2
+  },
+  "metrics": {
+    "mesh_count": 2,
+    "vertex_count": 179445,
+    "face_count": 357957,
+    "bounds_min": [
+      -119.97450638320487,
+      0.0,
+      -104.31148098370497
+    ],
+    "bounds_max": [
+      93.92894363906424,
+      213.9034500222691,
+      77.13148449322645
+    ],
+    "bounds_extent": [
+      213.9034500222691,
+      213.9034500222691,
+      181.44296547693142
+    ],
+    "finite_vertices": true
+  },
+  "status": "success",
+  "errors": []
+}
