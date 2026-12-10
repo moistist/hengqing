@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "source": "v2",
+  "video": "/workspace/source_videos/VID20261203175322.mp4",
+  "video_sha256": "0b3d9758a2c6fe3cf0e38dabce2de4c6c571e0dd60b8612892699876297f1b3c",
+  "video_properties": {
+    "width": 2160,
+    "height": 3840,
+    "fps": 60.03609608256204,
+    "reported_frame_count": 968,
+    "duration_seconds": 16.123633333333334
+  },
+  "sampling": {
+    "method": "uniform_inclusive",
+    "requested_max_frames": 60,
+    "selected_frame_count": 60,
+    "max_dimension": 1920,
+    "resize_scale": 0.5,
+    "output_width": 1080,
+    "output_height": 1920,
+    "interpolation": "INTER_AREA"
+  },
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "timestamp_ms": 0,
+      "image": "frame_000000.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 16,
+      "timestamp_seconds": 0.26650633608815427,
+      "timestamp_ms": 267,
+      "image": "frame_000016.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 32,
+      "timestamp_seconds": 0.5330126721763085,
+      "timestamp_ms": 533,
+      "image": "frame_000032.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 49,
+      "timestamp_seconds": 0.8161756542699724,
+      "timestamp_ms": 816,
+      "image": "frame_000049.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 65,
+      "timestamp_seconds": 1.0826819903581266,
+      "timestamp_ms": 1083,
+      "image": "frame_000065.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 81,
+      "timestamp_seconds": 1.349188326446281,
+      "timestamp_ms": 1349,
+      "image": "frame_000081.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 98,
+      "timestamp_seconds": 1.6323513085399448,
+      "timestamp_ms": 1632,
+      "image": "frame_000098.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 114,
+      "timestamp_seconds": 1.8988576446280991,
+      "timestamp_ms": 1899,
+      "image": "frame_000114.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 131,
+      "timestamp_seconds": 2.182020626721763,
+      "timestamp_ms": 2182,
+      "image": "frame_000131.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 147,
+      "timestamp_seconds": 2.4485269628099173,
+      "timestamp_ms": 2449,
+      "image": "frame_000147.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 163,
+      "timestamp_seconds": 2.7150332988980717,
+      "timestamp_ms": 2715,
+      "image": "frame_000163.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 180,
+      "timestamp_seconds": 2.9981962809917353,
+      "timestamp_ms": 2998,
+      "image": "frame_000180.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 196,
+      "timestamp_seconds": 3.2647026170798896,
+      "timestamp_ms": 3265,
+      "image": "frame_000196.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 213,
+      "timestamp_seconds": 3.5478655991735537,
+      "timestamp_ms": 3548,
+      "image": "frame_000213.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 229,
+      "timestamp_seconds": 3.8143719352617076,
+      "timestamp_ms": 3814,
+      "image": "frame_000229.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 245,
+      "timestamp_seconds": 4.080878271349862,
+      "timestamp_ms": 4081,
+      "image": "frame_000245.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 262,
+      "timestamp_seconds": 4.364041253443526,
+      "timestamp_ms": 4364,
+      "image": "frame_000262.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 278,
+      "timestamp_seconds": 4.63054758953168,
+      "timestamp_ms": 4631,
+      "image": "frame_000278.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 295,
+      "timestamp_seconds": 4.913710571625344,
+      "timestamp_ms": 4914,
+      "image": "frame_000295.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 311,
+      "timestamp_seconds": 5.180216907713499,
+      "timestamp_ms": 5180,
+      "image": "frame_000311.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 327,
+      "timestamp_seconds": 5.446723243801652,
+      "timestamp_ms": 5447,
+      "image": "frame_000327.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 344,
+      "timestamp_seconds": 5.729886225895316,
+      "timestamp_ms": 5730,
+      "image": "frame_000344.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 360,
+      "timestamp_seconds": 5.996392561983471,
+      "timestamp_ms": 5996,
+      "image": "frame_000360.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 376,
+      "timestamp_seconds": 6.262898898071625,
+      "timestamp_ms": 6263,
+      "image": "frame_000376.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 393,
+      "timestamp_seconds": 6.546061880165289,
+      "timestamp_ms": 6546,
+      "image": "frame_000393.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 409,
+      "timestamp_seconds": 6.812568216253443,
+      "timestamp_ms": 6813,
+      "image": "frame_000409.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 426,
+      "timestamp_seconds": 7.095731198347107,
+      "timestamp_ms": 7096,
+      "image": "frame_000426.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 442,
+      "timestamp_seconds": 7.362237534435262,
+      "timestamp_ms": 7362,
+      "image": "frame_000442.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 458,
+      "timestamp_seconds": 7.628743870523415,
+      "timestamp_ms": 7629,
+      "image": "frame_000458.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 475,
+      "timestamp_seconds": 7.911906852617079,
+      "timestamp_ms": 7912,
+      "image": "frame_000475.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 491,
+      "timestamp_seconds": 8.178413188705234,
+      "timestamp_ms": 8178,
+      "image": "frame_000491.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 508,
+      "timestamp_seconds": 8.461576170798898,
+      "timestamp_ms": 8462,
+      "image": "frame_000508.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 524,
+      "timestamp_seconds": 8.728082506887052,
+      "timestamp_ms": 8728,
+      "image": "frame_000524.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 540,
+      "timestamp_seconds": 8.994588842975206,
+      "timestamp_ms": 8995,
+      "image": "frame_000540.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 557,
+      "timestamp_seconds": 9.27775182506887,
+      "timestamp_ms": 9278,
+      "image": "frame_000557.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 573,
+      "timestamp_seconds": 9.544258161157025,
+      "timestamp_ms": 9544,
+      "image": "frame_000573.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 590,
+      "timestamp_seconds": 9.827421143250689,
+      "timestamp_ms": 9827,
+      "image": "frame_000590.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 606,
+      "timestamp_seconds": 10.093927479338843,
+      "timestamp_ms": 10094,
+      "image": "frame_000606.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 622,
+      "timestamp_seconds": 10.360433815426997,
+      "timestamp_ms": 10360,
+      "image": "frame_000622.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 639,
+      "timestamp_seconds": 10.64359679752066,
+      "timestamp_ms": 10644,
+      "image": "frame_000639.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 655,
+      "timestamp_seconds": 10.910103133608814,
+      "timestamp_ms": 10910,
+      "image": "frame_000655.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 671,
+      "timestamp_seconds": 11.176609469696968,
+      "timestamp_ms": 11177,
+      "image": "frame_000671.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 688,
+      "timestamp_seconds": 11.459772451790633,
+      "timestamp_ms": 11460,
+      "image": "frame_000688.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 704,
+      "timestamp_seconds": 11.726278787878787,
+      "timestamp_ms": 11726,
+      "image": "frame_000704.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 721,
+      "timestamp_seconds": 12.009441769972451,
+      "timestamp_ms": 12009,
+      "image": "frame_000721.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 737,
+      "timestamp_seconds": 12.275948106060605,
+      "timestamp_ms": 12276,
+      "image": "frame_000737.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 753,
+      "timestamp_seconds": 12.54245444214876,
+      "timestamp_ms": 12542,
+      "image": "frame_000753.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 770,
+      "timestamp_seconds": 12.825617424242424,
+      "timestamp_ms": 12826,
+      "image": "frame_000770.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 786,
+      "timestamp_seconds": 13.092123760330578,
+      "timestamp_ms": 13092,
+      "image": "frame_000786.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 803,
+      "timestamp_seconds": 13.375286742424242,
+      "timestamp_ms": 13375,
+      "image": "frame_000803.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 819,
+      "timestamp_seconds": 13.641793078512396,
+      "timestamp_ms": 13642,
+      "image": "frame_000819.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 835,
+      "timestamp_seconds": 13.90829941460055,
+      "timestamp_ms": 13908,
+      "image": "frame_000835.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 852,
+      "timestamp_seconds": 14.191462396694215,
+      "timestamp_ms": 14191,
+      "image": "frame_000852.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 868,
+      "timestamp_seconds": 14.45796873278237,
+      "timestamp_ms": 14458,
+      "image": "frame_000868.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 885,
+      "timestamp_seconds": 14.741131714876031,
+      "timestamp_ms": 14741,
+      "image": "frame_000885.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 901,
+      "timestamp_seconds": 15.007638050964186,
+      "timestamp_ms": 15008,
+      "image": "frame_000901.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 917,
+      "timestamp_seconds": 15.27414438705234,
+      "timestamp_ms": 15274,
+      "image": "frame_000917.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 934,
+      "timestamp_seconds": 15.557307369146004,
+      "timestamp_ms": 15557,
+      "image": "frame_000934.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 950,
+      "timestamp_seconds": 15.823813705234159,
+      "timestamp_ms": 15824,
+      "image": "frame_000950.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "frame_index": 967,
+      "timestamp_seconds": 16.106976687327823,
+      "timestamp_ms": 16107,
+      "image": "frame_000967.png",
+      "width": 1080,
+      "height": 1920
+    }
+  ]
+}
