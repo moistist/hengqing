@@ -114,6 +114,23 @@ git lfs install
 git lfs pull
 ```
 
+## 重新生成实拍重建模型
+
+重建脚本位于 `reconstruction/`，按顺序执行视频抽帧、COLMAP 稀疏重建、Depth Anything V2 相对深度估计、Poisson 网格化、参考模型对齐、合并、校验和 CPU 预览。依赖版本见 `reconstruction/requirements.txt`。
+
+```bash
+python3 -m pip install -r reconstruction/requirements.txt
+python3 reconstruction/run_pipeline.py --work-root /tmp/campus_recon --threads 2
+```
+
+正式输出：
+
+- `campus_reconstructed.glb`：网站「实拍重建」模式加载的模型
+- `reconstruction_report.json`：来源视频、深度模型、网格指标、对齐、SHA256 与校验信息
+- `campus_preview.png`：1280×800 的确定性 CPU 预览图
+
+中间帧、稀疏模型、点云和阶段日志保存在 `/tmp/campus_recon/`，不进入网站运行包。重建仅提供相对尺度，未做物理标定；稠密反投影使用针孔内参，未逐像素消除径向畸变。
+
 ## 包体积策略
 
 网站运行包只需 `index.html`、`hd2.js`、`vendor/`、`game/` 与所需 GLB。`source_videos/` 和 `reconstruction/` 是重建开发资产，不属于网站部署依赖。
