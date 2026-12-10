@@ -89,7 +89,7 @@ def keep_significant_components(mesh: trimesh.Trimesh) -> tuple[trimesh.Trimesh,
         return mesh, {"components_before": len(components), "components_kept": len(components), "faces_removed": 0}
     sizes = sorted((len(component.faces) for component in components), reverse=True)
     largest = sizes[0]
-    threshold = max(100, int(largest * 0.002))
+    threshold = max(250, int(largest * 0.01))
     kept = [component for component in components if len(component.faces) >= threshold]
     removed = int(sum(len(component.faces) for component in components) - sum(len(component.faces) for component in kept))
     if not kept:
