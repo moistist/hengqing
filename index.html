@@ -5373,19 +5373,26 @@ const sandbox = {
 const buildingObjs = Array.from(REG.values()).map(e => e.obj);
 
 /* ==========================================================================
-   v1.50 —— Blender 精模（GLB）接管程序化体量
+   v1.50 —— Blender 精模（GLB）/ 简约体量 / 实拍重建模型
    --------------------------------------------------------------------------
-   · 默认走精模；?model=simple 强制回落到程序化体量
+   · 默认走精模；?model=simple 或 ?model=reconstructed 可指定初始模式
+   · 实拍重建模型按完整场景展示，不参与单栋建筑编辑、标注和室内漫游
    · GLB 加载失败自动回落，站点始终可用
-   · 接管后拖拽 / 旋转 / 标注 / 导出布局全部照常工作
-     （GLB 每栋楼是一个独立节点 BLD_<编号>，与 REG 一一对应）
    ========================================================================== */
-const USE_GLB = new URLSearchParams(location.search).get('model') !== 'simple';
+const REQUESTED_MODEL = Q.get('model') || 'glb';
+const VALID_MODEL_MODES = new Set(['glb', 'simple', 'reconstructed']);
+const INITIAL_MODEL_MODE = VALID_MODEL_MODES.has(REQUESTED_MODEL) ? REQUESTED_MODEL : 'glb';
 
-// 程序化体量在精模接管后**保留**（不销毁），供「精模 / 简约」一键切换
+// 程序化体量和精模节点都保留，供三模式切换
 const PROC_BUILDINGS = new Map();   // id → 程序化体量 Group
 const GLB_NODES = new Map();        // id → GLB 节点
-let MODEL_MODE = 'glb';             // 'glb' | 'simple'
+let MODEL_MODE = INITIAL_MODEL_MODE === 'simple' ? 'simple' : 'glb';
+let RECON_ROOT = null;
+let RECON_LOADING = false;
+let RECON_PROMISE = null;
+let RECON_ERROR = null;
+window.__MODEL_MODE = MODEL_MODE;
+window.__RECON_READY = { loaded: false, loading: false, error: null };
 
 function swapToCampusGLB(gltf){
   const byId = new Map();
@@ -5398,7 +5405,6 @@ function swapToCampusGLB(gltf){
     if (!node){ missed.push(id); continue; }
     const old = entry.obj;
     if (old){
-      // 不 dispose：保留程序化版本用于切换
       PROC_BUILDINGS.set(id, old);
       if (old.parent) old.parent.remove(old);
       old.visible = false;
@@ -5407,17 +5413,10 @@ function swapToCampusGLB(gltf){
     node.position.set(entry.param.x, 0, entry.param.z);
     node.rotation.y = entry.param.rotY || 0;
     node.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
-    root.add(node);
     GLB_NODES.set(id, node);
-    entry.obj = node;
     swapped++;
-    const sp = labelSprites.get(id);
-    if (sp){ sp.position.set(entry.param.x, sp.position.y, entry.param.z); syncLabel(id); }
   }
-  // 精模材质后处理：让玻璃真的"反射天空"
-  // 实拍里幕墙的亮度主要来自反射亮天空，不是自身 albedo。
-  // Three.js 的 MeshStandardMaterial 是介电体，Fresnel 在正视角只有 ~4%，
-  // 所以必须靠 envMapIntensity 提上来，否则玻璃塔会黑成一块。
+  // 精模材质后处理：让玻璃反射天空，避免幕墙黑成一块
   gltf.scene.traverse(o => {
     if (!o.isMesh) return;
     const ms = Array.isArray(o.material) ? o.material : [o.material];
@@ -5440,55 +5439,121 @@ function swapToCampusGLB(gltf){
       m.needsUpdate = true;
     });
   });
-  // 刷新可点选清单
   buildingObjs.length = 0;
-  for (const e of REG.values()) buildingObjs.push(e.obj);
   window.__GLB_READY = { swapped, missed };
-  console.info('[GLB] Blender 精模接管完成', { swapped, missed });
+  console.info('[GLB] Blender 精模加载完成', { swapped, missed });
+  setModelMode(MODEL_MODE);
+  if (INITIAL_MODEL_MODE === 'reconstructed') loadRecon();
 }
 
-// 切换模型版本：精模（Blender GLB）↔ 简约（程序化体量）
+function prepareReconRoot(scene){
+  scene.name = 'CampusReconstructed';
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.receiveShadow = true;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    ms.forEach(m => {
+      if (!m) return;
+      if ('envMapIntensity' in m) m.envMapIntensity = 1.15;
+      if ('roughness' in m) m.roughness = Math.max(m.roughness, 0.68);
+      if ('metalness' in m) m.metalness = Math.min(m.metalness, 0.05);
+      m.needsUpdate = true;
+    });
+  });
+}
+
+function loadRecon(){
+  if (RECON_ROOT) return Promise.resolve(true);
+  if (RECON_LOADING) return RECON_PROMISE;
+  RECON_LOADING = true;
+  RECON_ERROR = null;
+  window.__RECON_READY = { loaded: false, loading: true, error: null };
+  RECON_PROMISE = new Promise(resolve => {
+    new GLTFLoader().load('./campus_reconstructed.glb', gltf => {
+      RECON_ROOT = gltf.scene;
+      prepareReconRoot(RECON_ROOT);
+      root.add(RECON_ROOT);
+      RECON_ROOT.visible = false;
+      RECON_LOADING = false;
+      window.__RECON_READY = { loaded: true, loading: false, error: null };
+      console.info('[Recon] 实拍重建模型加载完成');
+      if (INITIAL_MODEL_MODE === 'reconstructed' || MODEL_MODE === 'reconstructed') {
+        setModelMode('reconstructed');
+      }
+      resolve(true);
+    }, undefined, err => {
+      RECON_LOADING = false;
+      RECON_ERROR = String(err && err.message || err);
+      window.__RECON_READY = { loaded: false, loading: false, error: RECON_ERROR };
+      console.warn('[Recon] 实拍重建模型加载失败，保留当前模式：', err);
+      if (MODEL_MODE === 'reconstructed') setModelMode(GLB_NODES.size ? 'glb' : 'simple');
+      resolve(false);
+    });
+  });
+  return RECON_PROMISE;
+}
+window.__loadRecon = loadRecon;
+
+// 切换模型版本：精模 / 简约 / 实拍重建
 function setModelMode(mode){
+  if (!VALID_MODEL_MODES.has(mode)) return false;
   if (mode === 'glb' && GLB_NODES.size === 0) return false;
+  if (mode === 'reconstructed' && !RECON_ROOT) return false;
+
+  resetExpandState();
+  if (interior.active) exitInterior();
+  if (mode === 'reconstructed' && sandbox.on) setEdit(false);
+
   MODEL_MODE = mode;
   for (const [id, entry] of REG){
     const g = GLB_NODES.get(id), p = PROC_BUILDINGS.get(id);
-    const use = mode === 'glb' ? g : p;
-    if (!use) continue;
-    if (mode === 'glb'){
-      if (p && p.parent) p.parent.remove(p);
-      if (!g.parent) root.add(g);
-      g.visible = true;
-      entry.obj = g;
+    if (g && g.parent) g.parent.remove(g);
+    if (p && p.parent) p.parent.remove(p);
+    if (g) g.visible = mode === 'glb';
+    if (p) p.visible = mode === 'simple';
+
+    const use = mode === 'glb' ? g : mode === 'simple' ? p : null;
+    if (use){
+      if (!use.parent) root.add(use);
+      use.visible = true;
+      entry.obj = use;
     } else {
-      if (g && g.parent) g.parent.remove(g);
-      if (!p.parent) root.add(p);
-      p.visible = true;
-      p.position.set(entry.param.x, 0, entry.param.z);
-      p.rotation.y = entry.param.rotY || 0;
-      entry.obj = p;
+      // 重建模式保留一个隐藏对象引用，避免布局/导出代码遇到 null
+      entry.obj = p || g || entry.obj;
+      if (entry.obj) entry.obj.visible = false;
     }
     const sp = labelSprites.get(id);
     if (sp){ sp.position.set(entry.param.x, sp.position.y, entry.param.z); syncLabel(id); }
   }
+
+  if (RECON_ROOT){
+    if (mode === 'reconstructed' && !RECON_ROOT.parent) root.add(RECON_ROOT);
+    RECON_ROOT.visible = mode === 'reconstructed';
+  }
+  labelGroup.visible = mode !== 'reconstructed';
   buildingObjs.length = 0;
-  for (const e of REG.values()) buildingObjs.push(e.obj);
+  if (mode !== 'reconstructed'){
+    for (const e of REG.values()) if (e.obj) buildingObjs.push(e.obj);
+  }
+
   const b = document.getElementById('btnModel');
   if (b){
-    b.textContent = '模型：' + (mode === 'glb' ? 'Blender 精模' : '简约体量');
-    b.classList.toggle('on', mode === 'glb');
+    b.textContent = '模型：' + (mode === 'glb' ? 'Blender 精模' : mode === 'simple' ? '简约体量' : '实拍重建');
+    b.classList.toggle('on', mode !== 'simple');
   }
+  const eb = document.getElementById('btnExpand');
+  if (eb) eb.disabled = mode === 'reconstructed';
   window.__MODEL_MODE = mode;
   return true;
 }
 window.__model = setModelMode;
 
-if (USE_GLB){
-  new GLTFLoader().load('./campus_v150.glb', swapToCampusGLB, undefined, (err) => {
-    console.warn('[GLB] 精模加载失败，回落程序化体量：', err);
-    window.__GLB_READY = { swapped: 0, missed: [], error: String(err && err.message || err) };
-  });
-}
+new GLTFLoader().load('./campus_v150.glb', swapToCampusGLB, undefined, (err) => {
+  console.warn('[GLB] 精模加载失败，回落程序化体量：', err);
+  window.__GLB_READY = { swapped: 0, missed: [], error: String(err && err.message || err) };
+  if (INITIAL_MODEL_MODE === 'reconstructed') loadRecon();
+});
 // 选中高亮框
 const selBox = new THREE.BoxHelper(new THREE.Object3D(), 0xffd23f);
 selBox.visible = false;
@@ -5503,6 +5568,7 @@ function ptrNDC(e){
   sandbox.ray.setFromCamera(sandbox.ndc, camera);
 }
 function pickBuilding(){
+  if (MODEL_MODE === 'reconstructed') return null;
   const hits = sandbox.ray.intersectObjects(buildingObjs, true);
   if (!hits.length) return null;
   let o = hits[0].object;
@@ -5611,6 +5677,7 @@ addEventListener('keydown', e => {
 // —— 编辑模式按钮 ——
 const btnEdit = document.getElementById('btnEdit');
 function setEdit(on){
+  if (on && MODEL_MODE === 'reconstructed') return;
   sandbox.on = on;
   btnEdit.textContent = '沙盘编辑：' + (on ? '开' : '关');
   btnEdit.classList.toggle('on', on);
@@ -5623,10 +5690,22 @@ btnEdit.addEventListener('click', () => setEdit(!sandbox.on));
 // 「模型：Blender 精模 / 简约体量」切换
 const btnModel = document.getElementById('btnModel');
 if (btnModel){
-  btnModel.classList.add('on');
-  btnModel.addEventListener('click', () => {
-    if (!setModelMode(MODEL_MODE === 'glb' ? 'simple' : 'glb')){
-      btnModel.textContent = '模型：简约体量（精模未加载）';
+  const modelCycle = ['glb', 'simple', 'reconstructed'];
+  const modelLabel = mode => mode === 'glb' ? 'Blender 精模' : mode === 'simple' ? '简约体量' : '实拍重建';
+  btnModel.textContent = '模型：' + modelLabel(MODEL_MODE);
+  btnModel.classList.toggle('on', MODEL_MODE !== 'simple');
+  btnModel.addEventListener('click', async () => {
+    const next = modelCycle[(modelCycle.indexOf(MODEL_MODE) + 1) % modelCycle.length];
+    if (next === 'reconstructed' && !RECON_ROOT){
+      btnModel.textContent = '模型：实拍重建加载中…';
+      const ok = await loadRecon();
+      if (!ok){
+        btnModel.textContent = '模型：' + modelLabel(MODEL_MODE) + '（重建模型不可用）';
+        return;
+      }
+    }
+    if (!setModelMode(next)){
+      btnModel.textContent = '模型：' + modelLabel(MODEL_MODE) + '（目标模型未加载）';
     }
   });
 }
@@ -6119,11 +6198,19 @@ window.__setGrade = o => (post && post.grade ? post.grade(o) : null);
 // ---------- 13.1 逐层展开：建筑按楼层阶梯式生长（scale.y 量化到楼层 + 交错延迟） ----------
 const expand = { active: false, t: 0, dur: 2.6, list: [] };
 const btnExpand = document.getElementById('btnExpand');
-btnExpand.addEventListener('click', () => {
-  if (expand.active){                       // 再次点击 = 立即收起
+function resetExpandState(){
+  if (expand.active){
     for (const it of expand.list) it.obj.scale.y = 1;
-    expand.active = false; expand.list.length = 0;
-    btnExpand.textContent = '逐层展开';
+  }
+  expand.active = false;
+  expand.list.length = 0;
+  expand.t = 0;
+  btnExpand.textContent = '逐层展开';
+}
+btnExpand.addEventListener('click', () => {
+  if (MODEL_MODE === 'reconstructed') return;
+  if (expand.active){                       // 再次点击 = 立即收起
+    resetExpandState();
     return;
   }
   expand.list.length = 0;
@@ -6447,6 +6534,7 @@ function buildInterior(b){
   return g;
 }
 function enterInterior(id){
+  if (MODEL_MODE === 'reconstructed') return;
   const b = ALL_B.find(x => x.id === id);
   const e = REG.get(id);
   if (!b || !e) return;
@@ -7162,6 +7250,7 @@ window.__state = () => {
     camera: camera.position.toArray().map(v => +v.toFixed(2)),
     target: controls.target.toArray().map(v => +v.toFixed(2)),
     labelsOn, autoSpin,
+    model: MODEL_MODE,
     edit: sandbox.on, selected: sandbox.sel,
     hasSavedLayout: !!(localStorage.getItem(LAYOUT_KEY))
   };
@@ -7170,7 +7259,7 @@ window.__state = () => {
 window.__sandbox = {
   enter: () => setEdit(true),
   exit: () => setEdit(false),
-  select: id => { if (REG.has(id)) selectBuilding(id); return sandbox.sel; },
+  select: id => { if (MODEL_MODE === 'reconstructed') return null; if (REG.has(id)) selectBuilding(id); return sandbox.sel; },
   move: (dx, dz) => moveSelected(dx, dz),
   getLayout: () => currentLayout()
 };
@@ -7667,9 +7756,17 @@ const V140_DYN_RE  = /^(dyn_|fx_)/i;
    loop 是函数声明（可变绑定），可以安全包裹；原 loop 内部 requestAnimationFrame(loop)
    会自动指向新函数，恢复时只需把开关拨回去。 */
 const __v140OrigLoop = loop;
-let __v140Paused = false;
+const __qaPaused = new URLSearchParams(location.search).get('pause') === '1';
+let __v140Paused = __qaPaused;
+let __renderOnceRequested = false;
+window.__pauseRender = (on = true) => { __v140Paused = !!on; };
+window.__renderOnce = () => { __renderOnceRequested = true; };
 loop = function(){
-  if (__v140Paused){ requestAnimationFrame(loop); return; }
+  if (__v140Paused){
+    if (__renderOnceRequested){ __renderOnceRequested = false; __v140OrigLoop(); }
+    requestAnimationFrame(loop);
+    return;
+  }
   __v140OrigLoop();
 };
 
