@@ -31,6 +31,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--depth", type=int, default=10)
     parser.add_argument("--neighbors", type=int, default=20)
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--trim", type=float, default=0.0)
     return parser.parse_args()
 
 
@@ -143,7 +144,7 @@ def main() -> None:
         options.num_threads = args.threads
         options.color = True
         options.point_weight = 1.0
-        options.trim = 0.0
+        options.trim = args.trim
         pycolmap.poisson_meshing(str(points_ply), str(mesh_ply), options)
         mesh = trimesh.load_mesh(mesh_ply, process=False)
         if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) == 0:
@@ -170,6 +171,7 @@ def main() -> None:
         "size_bytes": output_path.stat().st_size,
         "settings": {
             "poisson_depth": args.depth,
+            "poisson_trim": args.trim,
             "normal_neighbors": args.neighbors,
             "outlier_distance_percentile": 99.5,
             "outlier_distance_multiplier": 1.10,

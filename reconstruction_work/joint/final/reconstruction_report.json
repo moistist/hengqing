@@ -1,0 +1,795 @@
+{
+  "schema_version": 2,
+  "status": "success",
+  "generated_at_utc": "2026-12-10T13:36:40.653578+00:00",
+  "output": "/workspace/reconstruction_work/joint/final/campus_reconstructed.glb",
+  "sha256": "cb348ade229249985452c0d9c912b04aca00d30dce1bb6029702c3731d9fae62",
+  "size_bytes": 3753792,
+  "source_count": 2,
+  "source_videos": [
+    {
+      "source": "v1",
+      "video": "/workspace/source_videos/VID20261129175931.mp4",
+      "sha256": "35cfaa341f7977cf1b060e923c2683db2e3a8391c1ee0f8ed1f593f982842e5c",
+      "selection": "/workspace/reconstruction_work/joint/sources/v1/frames/selection.json"
+    },
+    {
+      "source": "v2",
+      "video": "/workspace/source_videos/VID20261203175322.mp4",
+      "sha256": "0b3d9758a2c6fe3cf0e38dabce2de4c6c571e0dd60b8612892699876297f1b3c",
+      "selection": "/workspace/reconstruction_work/joint/sources/v2/frames/selection.json"
+    }
+  ],
+  "sparse": {
+    "schema_version": 2,
+    "status": "success",
+    "source": "joint",
+    "frames_dir": "/workspace/reconstruction_work/joint/frames",
+    "selection_json": "/workspace/reconstruction_work/joint/sparse/selection.json",
+    "selection_sha256": "5c661cbe54597242d62298cdcad33ed9828d63a254018f43b6d245acc7ec1d57",
+    "manifest_sha256": "108af9df50b25bc27607869c204e2e325f58c3f8ce9c17c9ce2734c41a11d6d4",
+    "model": "/workspace/reconstruction_work/joint/sparse/sparse/0",
+    "model_sha256": {
+      "cameras.bin": "e62f5555d3b91413bcc847decdb522fc033eb1962c0c6d82391979bf4f0cfa2a",
+      "images.bin": "000f8230988baec23b42e88bbe81cc5512c89c897476da60565724003f0aa9bb",
+      "points3D.bin": "02b0bf5b44505ef4c0471e85357a01f1688fde801683c2ee3d787e21c30cc0e1"
+    },
+    "database": {
+      "images": 120,
+      "keypoints": 691772,
+      "matches": 987248,
+      "matched_image_pairs": 7140,
+      "verified_image_pairs": 7140
+    },
+    "requested_matching": "exhaustive",
+    "selected_attempt": "initial_1",
+    "attempts": [
+      {
+        "stage": "initial_0",
+        "status": "ok",
+        "relaxed_mapping": false,
+        "initial_pair": [
+          10,
+          62
+        ],
+        "models": {}
+      },
+      {
+        "stage": "initial_1",
+        "status": "ok",
+        "relaxed_mapping": false,
+        "initial_pair": [
+          7,
+          62
+        ],
+        "models": {
+          "0": {
+            "registered_images": 120,
+            "images": 120,
+            "points3D": 78643,
+            "observations": 477746,
+            "mean_reprojection_error_px": 0.7119703434630976,
+            "mean_track_length": 6.074869982070878,
+            "bounds": {
+              "min": [
+                -25.509286905186894,
+                -14.880751671962006,
+                -8.967952189505342
+              ],
+              "max": [
+                20.45657446410361,
+                57.728458661805405,
+                43.89138716525919
+              ]
+            },
+            "registered_image_names": [
+              "v1__frame_000000.png",
+              "v1__frame_000004.png",
+              "v1__frame_000008.png",
+              "v1__frame_000012.png",
+              "v1__frame_000017.png",
+              "v1__frame_000021.png",
+              "v1__frame_000025.png",
+              "v1__frame_000030.png",
+              "v1__frame_000034.png",
+              "v1__frame_000038.png",
+              "v1__frame_000042.png",
+              "v1__frame_000047.png",
+              "v1__frame_000051.png",
+              "v1__frame_000055.png",
+              "v1__frame_000060.png",
+              "v1__frame_000064.png",
+              "v1__frame_000068.png",
+              "v1__frame_000072.png",
+              "v1__frame_000077.png",
+              "v1__frame_000081.png",
+              "v1__frame_000085.png",
+              "v1__frame_000090.png",
+              "v1__frame_000094.png",
+              "v1__frame_000098.png",
+              "v1__frame_000102.png",
+              "v1__frame_000107.png",
+              "v1__frame_000111.png",
+              "v1__frame_000115.png",
+              "v1__frame_000120.png",
+              "v1__frame_000124.png",
+              "v1__frame_000128.png",
+              "v1__frame_000132.png",
+              "v1__frame_000137.png",
+              "v1__frame_000141.png",
+              "v1__frame_000145.png",
+              "v1__frame_000150.png",
+              "v1__frame_000154.png",
+              "v1__frame_000158.png",
+              "v1__frame_000162.png",
+              "v1__frame_000167.png",
+              "v1__frame_000171.png",
+              "v1__frame_000175.png",
+              "v1__frame_000180.png",
+              "v1__frame_000184.png",
+              "v1__frame_000188.png",
+              "v1__frame_000192.png",
+              "v1__frame_000197.png",
+              "v1__frame_000201.png",
+              "v1__frame_000205.png",
+              "v1__frame_000210.png",
+              "v1__frame_000214.png",
+              "v1__frame_000218.png",
+              "v1__frame_000222.png",
+              "v1__frame_000227.png",
+              "v1__frame_000231.png",
+              "v1__frame_000235.png",
+              "v1__frame_000240.png",
+              "v1__frame_000244.png",
+              "v1__frame_000248.png",
+              "v1__frame_000253.png",
+              "v2__frame_000000.png",
+              "v2__frame_000016.png",
+              "v2__frame_000032.png",
+              "v2__frame_000049.png",
+              "v2__frame_000065.png",
+              "v2__frame_000081.png",
+              "v2__frame_000098.png",
+              "v2__frame_000114.png",
+              "v2__frame_000131.png",
+              "v2__frame_000147.png",
+              "v2__frame_000163.png",
+              "v2__frame_000180.png",
+              "v2__frame_000196.png",
+              "v2__frame_000213.png",
+              "v2__frame_000229.png",
+              "v2__frame_000245.png",
+              "v2__frame_000262.png",
+              "v2__frame_000278.png",
+              "v2__frame_000295.png",
+              "v2__frame_000311.png",
+              "v2__frame_000327.png",
+              "v2__frame_000344.png",
+              "v2__frame_000360.png",
+              "v2__frame_000376.png",
+              "v2__frame_000393.png",
+              "v2__frame_000409.png",
+              "v2__frame_000426.png",
+              "v2__frame_000442.png",
+              "v2__frame_000458.png",
+              "v2__frame_000475.png",
+              "v2__frame_000491.png",
+              "v2__frame_000508.png",
+              "v2__frame_000524.png",
+              "v2__frame_000540.png",
+              "v2__frame_000557.png",
+              "v2__frame_000573.png",
+              "v2__frame_000590.png",
+              "v2__frame_000606.png",
+              "v2__frame_000622.png",
+              "v2__frame_000639.png",
+              "v2__frame_000655.png",
+              "v2__frame_000671.png",
+              "v2__frame_000688.png",
+              "v2__frame_000704.png",
+              "v2__frame_000721.png",
+              "v2__frame_000737.png",
+              "v2__frame_000753.png",
+              "v2__frame_000770.png",
+              "v2__frame_000786.png",
+              "v2__frame_000803.png",
+              "v2__frame_000819.png",
+              "v2__frame_000835.png",
+              "v2__frame_000852.png",
+              "v2__frame_000868.png",
+              "v2__frame_000885.png",
+              "v2__frame_000901.png",
+              "v2__frame_000917.png",
+              "v2__frame_000934.png",
+              "v2__frame_000950.png",
+              "v2__frame_000967.png"
+            ]
+          }
+        }
+      }
+    ],
+    "joint_statistics": {
+      "expected_frames_by_source": {
+        "v1": 60,
+        "v2": 60
+      },
+      "registered_frames_by_source": {
+        "v1": 60,
+        "v2": 60
+      },
+      "cross_source_verified_pairs": 260,
+      "cross_source_matches": 23232,
+      "cross_source_tracks": 1659
+    },
+    "metrics": {
+      "registered_images": 120,
+      "images": 120,
+      "points3D": 78643,
+      "observations": 477746,
+      "mean_reprojection_error_px": 0.7119703434630976,
+      "mean_track_length": 6.074869982070878,
+      "bounds": {
+        "min": [
+          -25.509286905186894,
+          -14.880751671962006,
+          -8.967952189505342
+        ],
+        "max": [
+          20.45657446410361,
+          57.728458661805405,
+          43.89138716525919
+        ]
+      },
+      "registered_image_names": [
+        "v1__frame_000000.png",
+        "v1__frame_000004.png",
+        "v1__frame_000008.png",
+        "v1__frame_000012.png",
+        "v1__frame_000017.png",
+        "v1__frame_000021.png",
+        "v1__frame_000025.png",
+        "v1__frame_000030.png",
+        "v1__frame_000034.png",
+        "v1__frame_000038.png",
+        "v1__frame_000042.png",
+        "v1__frame_000047.png",
+        "v1__frame_000051.png",
+        "v1__frame_000055.png",
+        "v1__frame_000060.png",
+        "v1__frame_000064.png",
+        "v1__frame_000068.png",
+        "v1__frame_000072.png",
+        "v1__frame_000077.png",
+        "v1__frame_000081.png",
+        "v1__frame_000085.png",
+        "v1__frame_000090.png",
+        "v1__frame_000094.png",
+        "v1__frame_000098.png",
+        "v1__frame_000102.png",
+        "v1__frame_000107.png",
+        "v1__frame_000111.png",
+        "v1__frame_000115.png",
+        "v1__frame_000120.png",
+        "v1__frame_000124.png",
+        "v1__frame_000128.png",
+        "v1__frame_000132.png",
+        "v1__frame_000137.png",
+        "v1__frame_000141.png",
+        "v1__frame_000145.png",
+        "v1__frame_000150.png",
+        "v1__frame_000154.png",
+        "v1__frame_000158.png",
+        "v1__frame_000162.png",
+        "v1__frame_000167.png",
+        "v1__frame_000171.png",
+        "v1__frame_000175.png",
+        "v1__frame_000180.png",
+        "v1__frame_000184.png",
+        "v1__frame_000188.png",
+        "v1__frame_000192.png",
+        "v1__frame_000197.png",
+        "v1__frame_000201.png",
+        "v1__frame_000205.png",
+        "v1__frame_000210.png",
+        "v1__frame_000214.png",
+        "v1__frame_000218.png",
+        "v1__frame_000222.png",
+        "v1__frame_000227.png",
+        "v1__frame_000231.png",
+        "v1__frame_000235.png",
+        "v1__frame_000240.png",
+        "v1__frame_000244.png",
+        "v1__frame_000248.png",
+        "v1__frame_000253.png",
+        "v2__frame_000000.png",
+        "v2__frame_000016.png",
+        "v2__frame_000032.png",
+        "v2__frame_000049.png",
+        "v2__frame_000065.png",
+        "v2__frame_000081.png",
+        "v2__frame_000098.png",
+        "v2__frame_000114.png",
+        "v2__frame_000131.png",
+        "v2__frame_000147.png",
+        "v2__frame_000163.png",
+        "v2__frame_000180.png",
+        "v2__frame_000196.png",
+        "v2__frame_000213.png",
+        "v2__frame_000229.png",
+        "v2__frame_000245.png",
+        "v2__frame_000262.png",
+        "v2__frame_000278.png",
+        "v2__frame_000295.png",
+        "v2__frame_000311.png",
+        "v2__frame_000327.png",
+        "v2__frame_000344.png",
+        "v2__frame_000360.png",
+        "v2__frame_000376.png",
+        "v2__frame_000393.png",
+        "v2__frame_000409.png",
+        "v2__frame_000426.png",
+        "v2__frame_000442.png",
+        "v2__frame_000458.png",
+        "v2__frame_000475.png",
+        "v2__frame_000491.png",
+        "v2__frame_000508.png",
+        "v2__frame_000524.png",
+        "v2__frame_000540.png",
+        "v2__frame_000557.png",
+        "v2__frame_000573.png",
+        "v2__frame_000590.png",
+        "v2__frame_000606.png",
+        "v2__frame_000622.png",
+        "v2__frame_000639.png",
+        "v2__frame_000655.png",
+        "v2__frame_000671.png",
+        "v2__frame_000688.png",
+        "v2__frame_000704.png",
+        "v2__frame_000721.png",
+        "v2__frame_000737.png",
+        "v2__frame_000753.png",
+        "v2__frame_000770.png",
+        "v2__frame_000786.png",
+        "v2__frame_000803.png",
+        "v2__frame_000819.png",
+        "v2__frame_000835.png",
+        "v2__frame_000852.png",
+        "v2__frame_000868.png",
+        "v2__frame_000885.png",
+        "v2__frame_000901.png",
+        "v2__frame_000917.png",
+        "v2__frame_000934.png",
+        "v2__frame_000950.png",
+        "v2__frame_000967.png"
+      ]
+    },
+    "api": {
+      "pycolmap_version": "4.1.0",
+      "functions": [
+        "extract_features",
+        "match_exhaustive",
+        "incremental_mapping"
+      ]
+    }
+  },
+  "mesh": {
+    "schema_version": 1,
+    "status": "success",
+    "source": "joint",
+    "model": "/workspace/reconstruction_work/joint/sparse/sparse/0",
+    "model_sha256": {
+      "cameras.bin": "e62f5555d3b91413bcc847decdb522fc033eb1962c0c6d82391979bf4f0cfa2a",
+      "images.bin": "000f8230988baec23b42e88bbe81cc5512c89c897476da60565724003f0aa9bb",
+      "points3D.bin": "02b0bf5b44505ef4c0471e85357a01f1688fde801683c2ee3d787e21c30cc0e1"
+    },
+    "output": "/workspace/reconstruction_work/joint/mesh/reconstructed.glb",
+    "output_sha256": "07cdb573f2c3cfe59a40e1a61141a9e864f9d1096557bafbf26499ef09f54514",
+    "size_bytes": 3753556,
+    "settings": {
+      "poisson_depth": 9,
+      "normal_neighbors": 20,
+      "outlier_distance_percentile": 99.5,
+      "outlier_distance_multiplier": 1.1,
+      "coordinate_convention": "COLMAP X-right/Y-down/Z-forward converted to glTF Y-up with diag(1,-1,-1)",
+      "normal_orientation": "local PCA normals flipped toward observed camera centers"
+    },
+    "component_filter": {
+      "components_before": 54,
+      "components_kept": 1,
+      "largest_component_faces": 187600,
+      "minimum_component_faces": 1876,
+      "faces_removed": 1668
+    },
+    "input_points": 78643,
+    "removed_outliers": 378,
+    "mesh_points": 78265,
+    "metrics": {
+      "mesh_count": 1,
+      "vertex_count": 93834,
+      "face_count": 187600,
+      "bounds_min": [
+        -9.320196151733398,
+        -11.435483932495117,
+        -13.066810607910156
+      ],
+      "bounds_max": [
+        8.88125228881836,
+        2.3861751556396484,
+        0.08586597442626953
+      ],
+      "bounds_extent": [
+        18.201448440551758,
+        13.821659088134766,
+        13.152676582336426
+      ],
+      "finite_vertices": true
+    }
+  },
+  "alignment": {
+    "schema_version": 2,
+    "status": "success",
+    "source": {
+      "label": "joint"
+    },
+    "input": "/workspace/reconstruction_work/joint/mesh/reconstructed.glb",
+    "input_sha256": "07cdb573f2c3cfe59a40e1a61141a9e864f9d1096557bafbf26499ef09f54514",
+    "reference": "/workspace/campus_v150.glb",
+    "reference_sha256": "7f37b550a7ac32550ad74508591d6de2b21e276af20ca882b57e88e374dec5fd",
+    "output": "/workspace/reconstruction_work/joint/aligned.glb",
+    "output_sha256": "cb348ade229249985452c0d9c912b04aca00d30dce1bb6029702c3731d9fae62",
+    "method": {
+      "ground_plane": "RANSAC plane refined by SVD; rotation applied only when normal is within 25 degrees of Y",
+      "ground_rotation_applied": false,
+      "ground_normal_angle_degrees": 45.28616150401064,
+      "ground_rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "base_y": -11.435483932495117,
+      "footprint": "minimum-area rectangle of ground-plane inliers",
+      "scale_basis": "robust full-model height ratio; reference footprint includes surrounding context",
+      "alignment": "one uniform-scale yaw rotation and translation; no per-axis scaling or reflection",
+      "yaw": 2.9193746865017602,
+      "scale": 7.052841014940944,
+      "translation_xz": [
+        -13.717667750843917,
+        42.69197169083979
+      ],
+      "scale_spread": 0.8589931842888339,
+      "footprint_swap": true
+    },
+    "ground": {
+      "normal": [
+        0.047911548251603805,
+        -0.7035663597833561,
+        -0.7090125957451895
+      ],
+      "point": [
+        -0.4316809028848111,
+        -0.64263097117884,
+        -3.0739631235923834
+      ],
+      "threshold": 0.24166701057865148,
+      "inlier_ratio": 0.7850139608244346,
+      "sample_inliers": 18746,
+      "sample_size": 25000
+    },
+    "recon_footprint": {
+      "center": [
+        0.1712942123413086,
+        -7.620041847229004
+      ],
+      "size": [
+        18.49251937866211,
+        4.454706192016602
+      ],
+      "angle": -10.13615608215332,
+      "angles": [
+        -1.7477054072478464,
+        -0.17690933422761682
+      ],
+      "lengths": [
+        4.454706264074317,
+        18.49251910144202
+      ],
+      "points": 100
+    },
+    "reference_footprint": {
+      "center": [
+        -14.896072387695312,
+        -11.050971984863281
+      ],
+      "size": [
+        164.7000732421875,
+        272.8638000488281
+      ],
+      "angle": -87.40400695800781,
+      "angles": [
+        -3.096284020729377,
+        -1.5254877214678106
+      ],
+      "lengths": [
+        272.86380009806095,
+        164.70007661706333
+      ],
+      "points": 3336
+    },
+    "input_metrics": {
+      "mesh_count": 1,
+      "vertex_count": 93834,
+      "face_count": 187600,
+      "bounds_min": [
+        -9.320196151733398,
+        -11.435483932495117,
+        -13.066810607910156
+      ],
+      "bounds_max": [
+        8.88125228881836,
+        2.3861751556396484,
+        0.08586597442626953
+      ],
+      "bounds_extent": [
+        18.201448440551758,
+        13.821659088134766,
+        13.152676582336426
+      ],
+      "finite_vertices": true
+    },
+    "reference_metrics": {
+      "mesh_count": 134,
+      "vertex_count": 122958,
+      "face_count": 58446,
+      "bounds_min": [
+        -150.6191177368164,
+        0.0,
+        -98.27999687194824
+      ],
+      "bounds_max": [
+        124.57355499267578,
+        97.48196411132812,
+        71.10000038146973
+      ],
+      "bounds_extent": [
+        275.1926727294922,
+        97.48196411132812,
+        169.37999725341797
+      ],
+      "finite_vertices": true
+    },
+    "output_metrics": {
+      "mesh_count": 1,
+      "vertex_count": 93834,
+      "face_count": 187600,
+      "bounds_min": [
+        -95.12658545089826,
+        0.0,
+        42.722698366799115
+      ],
+      "bounds_max": [
+        43.824155697069145,
+        97.48196411132812,
+        147.0713571246921
+      ],
+      "bounds_extent": [
+        138.9507411479674,
+        97.48196411132812,
+        104.34865875789299
+      ],
+      "finite_vertices": true
+    },
+    "output_bounds": {
+      "min": [
+        -95.12658545089826,
+        0.0,
+        42.722698366799115
+      ],
+      "max": [
+        43.824155697069145,
+        97.48196411132812,
+        147.0713571246921
+      ],
+      "extent": [
+        138.9507411479674,
+        97.48196411132812,
+        104.34865875789299
+      ],
+      "center": [
+        -25.65121487691456,
+        48.74098205566406,
+        94.8970277457456
+      ],
+      "diagonal": 199.24528696343836
+    }
+  },
+  "validation": {
+    "schema_version": 1,
+    "file": "/workspace/reconstruction_work/joint/final/campus_reconstructed.glb",
+    "checks": {
+      "glb_header": true,
+      "mesh_counts": true,
+      "finite_vertices": true,
+      "valid_bounds": true,
+      "face_indices": true,
+      "sha256_computed": true,
+      "main_component": true,
+      "floating_debris": true,
+      "nondegenerate_faces": true,
+      "grounded": true
+    },
+    "size_bytes": 3753792,
+    "sha256": "cb348ade229249985452c0d9c912b04aca00d30dce1bb6029702c3731d9fae62",
+    "container": {
+      "magic": "glTF",
+      "version": 2,
+      "declared_length": 3753792,
+      "actual_length": 3753792,
+      "json_chunk_type": 1313821514,
+      "asset": {
+        "version": "2.0",
+        "generator": "https://github.com/mikedh/trimesh"
+      },
+      "mesh_count": 1,
+      "accessor_count": 3,
+      "bin_chunk_type": 5130562,
+      "bin_chunk_length": 3752544,
+      "chunk_count": 2
+    },
+    "metrics": {
+      "mesh_count": 1,
+      "vertex_count": 93834,
+      "face_count": 187600,
+      "bounds_min": [
+        -95.12658545089826,
+        0.0,
+        42.722698366799115
+      ],
+      "bounds_max": [
+        43.824155697069145,
+        97.48196411132812,
+        147.0713571246921
+      ],
+      "bounds_extent": [
+        138.9507411479674,
+        97.48196411132812,
+        104.34865875789299
+      ],
+      "finite_vertices": true
+    },
+    "components": {
+      "total_faces": 187600,
+      "largest_component_faces": 187600,
+      "main_component_ratio": 1.0,
+      "component_count": 1,
+      "small_component_threshold_faces": 187,
+      "small_component_count": 0,
+      "small_component_faces": 0,
+      "small_component_face_ratio": 0.0,
+      "degenerate_faces": 0,
+      "degenerate_face_ratio": 0.0
+    },
+    "grounding": {
+      "minimum_y": 0.0,
+      "tolerance": 0.39849057392687676
+    },
+    "reference_scale": {
+      "reference": "/workspace/campus_v150.glb",
+      "reference_extent": [
+        275.1926727294922,
+        97.48196411132812,
+        169.37999725341797
+      ],
+      "extent": [
+        138.9507411479674,
+        97.48196411132812,
+        104.34865875789299
+      ],
+      "relative_deviation": [
+        0.4950783399507419,
+        0.0,
+        0.3839375342427731
+      ],
+      "thresholds": [
+        0.7,
+        0.35,
+        0.7
+      ]
+    },
+    "status": "success",
+    "errors": []
+  },
+  "pipeline": {
+    "mode": "full",
+    "threads": 1,
+    "resume_enabled": true,
+    "max_frames_per_video": 60,
+    "mesh_source": "sparse",
+    "max_dense_points": 1200000,
+    "poisson_depth": 10,
+    "stage_reports": {
+      "v1_frames": "/workspace/reconstruction_work/joint/sources/v1/frames/selection.json",
+      "v2_frames": "/workspace/reconstruction_work/joint/sources/v2/frames/selection.json",
+      "joint_sparse": "/workspace/reconstruction_work/joint/sparse/report.json",
+      "joint_mesh": "/workspace/reconstruction_work/joint/mesh/report.json",
+      "joint_alignment": "/workspace/reconstruction_work/joint/alignment.json",
+      "validation": "/workspace/reconstruction_work/joint/final/validation.json"
+    },
+    "commands": [
+      {
+        "stage": "v1_extract",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/extract_frames.py --video /workspace/source_videos/VID20261129175931.mp4 --out /workspace/reconstruction_work/joint/sources/v1/frames --source v1 --max-frames 60 --max-dim 1920 --threads 1"
+      },
+      {
+        "stage": "v2_extract",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/extract_frames.py --video /workspace/source_videos/VID20261203175322.mp4 --out /workspace/reconstruction_work/joint/sources/v2/frames --source v2 --max-frames 60 --max-dim 1920 --threads 1"
+      },
+      {
+        "stage": "joint_frames",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/prepare_joint_frames.py --out /workspace/reconstruction_work/joint/frames --manifest /workspace/reconstruction_work/joint/frames/manifest.json --threads 1 --source v1 --selection /workspace/reconstruction_work/joint/sources/v1/frames/selection.json --source v2 --selection /workspace/reconstruction_work/joint/sources/v2/frames/selection.json"
+      },
+      {
+        "stage": "joint_sparse",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/joint_reconstruct.py --frames /workspace/reconstruction_work/joint/frames --out /workspace/reconstruction_work/joint/sparse --matching exhaustive --threads 1 --resume"
+      },
+      {
+        "stage": "joint_mesh",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/mesh_sparse.py --model /workspace/reconstruction_work/joint/sparse/sparse/0 --out /workspace/reconstruction_work/joint/mesh/reconstructed.glb --report /workspace/reconstruction_work/joint/mesh/report.json --source joint --depth 10 --threads 1"
+      },
+      {
+        "stage": "joint_align",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/align_models.py --input /workspace/reconstruction_work/joint/mesh/reconstructed.glb --reference /workspace/campus_v150.glb --out /workspace/reconstruction_work/joint/aligned.glb --source joint --report /workspace/reconstruction_work/joint/alignment.json --threads 1"
+      },
+      {
+        "stage": "validate",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/validate_output.py /workspace/reconstruction_work/joint/final/campus_reconstructed.glb --reference /workspace/campus_v150.glb --report /workspace/reconstruction_work/joint/final/validation.json --threads 1"
+      },
+      {
+        "stage": "preview_isometric",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/render_preview.py --input /workspace/reconstruction_work/joint/final/campus_reconstructed.glb --out /workspace/reconstruction_work/joint/previews/isometric.png --width 1280 --height 800 --view isometric --threads 1"
+      },
+      {
+        "stage": "preview_front",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/render_preview.py --input /workspace/reconstruction_work/joint/final/campus_reconstructed.glb --out /workspace/reconstruction_work/joint/previews/front.png --width 1280 --height 800 --view front --threads 1"
+      },
+      {
+        "stage": "preview_side",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/render_preview.py --input /workspace/reconstruction_work/joint/final/campus_reconstructed.glb --out /workspace/reconstruction_work/joint/previews/side.png --width 1280 --height 800 --view side --threads 1"
+      },
+      {
+        "stage": "preview_top",
+        "command": "/root/.pyenv/versions/3.14.8/bin/python3 /workspace/reconstruction/render_preview.py --input /workspace/reconstruction_work/joint/final/campus_reconstructed.glb --out /workspace/reconstruction_work/joint/previews/top.png --width 1280 --height 800 --view top --threads 1"
+      }
+    ],
+    "previews": {
+      "isometric": {
+        "path": "/workspace/reconstruction_work/joint/previews/isometric.png",
+        "sha256": "394b14d8678022e2eca02e6d4fa466469d14f275d9a3a1feb5eae903a257c088"
+      },
+      "front": {
+        "path": "/workspace/reconstruction_work/joint/previews/front.png",
+        "sha256": "f1ae630b3ab9199b5f7612ccafb4dc29dde7ef1bc4a034909b4dcaefc119152c"
+      },
+      "side": {
+        "path": "/workspace/reconstruction_work/joint/previews/side.png",
+        "sha256": "954c909dd61365814975a46f120228b80a38569627c728cfa7df0e033cb2493a"
+      },
+      "top": {
+        "path": "/workspace/reconstruction_work/joint/previews/top.png",
+        "sha256": "a6bb0213c81b6feaf6c235d364eef7ee44b02c486fc54cb139e2677643db6f8e"
+      }
+    },
+    "published": false
+  }
+}

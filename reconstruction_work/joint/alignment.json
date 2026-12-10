@@ -1,0 +1,189 @@
+{
+  "schema_version": 2,
+  "status": "success",
+  "source": {
+    "label": "joint"
+  },
+  "input": "/workspace/reconstruction_work/joint/mesh/reconstructed.glb",
+  "input_sha256": "07cdb573f2c3cfe59a40e1a61141a9e864f9d1096557bafbf26499ef09f54514",
+  "reference": "/workspace/campus_v150.glb",
+  "reference_sha256": "7f37b550a7ac32550ad74508591d6de2b21e276af20ca882b57e88e374dec5fd",
+  "output": "/workspace/reconstruction_work/joint/aligned.glb",
+  "output_sha256": "cb348ade229249985452c0d9c912b04aca00d30dce1bb6029702c3731d9fae62",
+  "method": {
+    "ground_plane": "RANSAC plane refined by SVD; rotation applied only when normal is within 25 degrees of Y",
+    "ground_rotation_applied": false,
+    "ground_normal_angle_degrees": 45.28616150401064,
+    "ground_rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "base_y": -11.435483932495117,
+    "footprint": "minimum-area rectangle of ground-plane inliers",
+    "scale_basis": "robust full-model height ratio; reference footprint includes surrounding context",
+    "alignment": "one uniform-scale yaw rotation and translation; no per-axis scaling or reflection",
+    "yaw": 2.9193746865017602,
+    "scale": 7.052841014940944,
+    "translation_xz": [
+      -13.717667750843917,
+      42.69197169083979
+    ],
+    "scale_spread": 0.8589931842888339,
+    "footprint_swap": true
+  },
+  "ground": {
+    "normal": [
+      0.047911548251603805,
+      -0.7035663597833561,
+      -0.7090125957451895
+    ],
+    "point": [
+      -0.4316809028848111,
+      -0.64263097117884,
+      -3.0739631235923834
+    ],
+    "threshold": 0.24166701057865148,
+    "inlier_ratio": 0.7850139608244346,
+    "sample_inliers": 18746,
+    "sample_size": 25000
+  },
+  "recon_footprint": {
+    "center": [
+      0.1712942123413086,
+      -7.620041847229004
+    ],
+    "size": [
+      18.49251937866211,
+      4.454706192016602
+    ],
+    "angle": -10.13615608215332,
+    "angles": [
+      -1.7477054072478464,
+      -0.17690933422761682
+    ],
+    "lengths": [
+      4.454706264074317,
+      18.49251910144202
+    ],
+    "points": 100
+  },
+  "reference_footprint": {
+    "center": [
+      -14.896072387695312,
+      -11.050971984863281
+    ],
+    "size": [
+      164.7000732421875,
+      272.8638000488281
+    ],
+    "angle": -87.40400695800781,
+    "angles": [
+      -3.096284020729377,
+      -1.5254877214678106
+    ],
+    "lengths": [
+      272.86380009806095,
+      164.70007661706333
+    ],
+    "points": 3336
+  },
+  "input_metrics": {
+    "mesh_count": 1,
+    "vertex_count": 93834,
+    "face_count": 187600,
+    "bounds_min": [
+      -9.320196151733398,
+      -11.435483932495117,
+      -13.066810607910156
+    ],
+    "bounds_max": [
+      8.88125228881836,
+      2.3861751556396484,
+      0.08586597442626953
+    ],
+    "bounds_extent": [
+      18.201448440551758,
+      13.821659088134766,
+      13.152676582336426
+    ],
+    "finite_vertices": true
+  },
+  "reference_metrics": {
+    "mesh_count": 134,
+    "vertex_count": 122958,
+    "face_count": 58446,
+    "bounds_min": [
+      -150.6191177368164,
+      0.0,
+      -98.27999687194824
+    ],
+    "bounds_max": [
+      124.57355499267578,
+      97.48196411132812,
+      71.10000038146973
+    ],
+    "bounds_extent": [
+      275.1926727294922,
+      97.48196411132812,
+      169.37999725341797
+    ],
+    "finite_vertices": true
+  },
+  "output_metrics": {
+    "mesh_count": 1,
+    "vertex_count": 93834,
+    "face_count": 187600,
+    "bounds_min": [
+      -95.12658545089826,
+      0.0,
+      42.722698366799115
+    ],
+    "bounds_max": [
+      43.824155697069145,
+      97.48196411132812,
+      147.0713571246921
+    ],
+    "bounds_extent": [
+      138.9507411479674,
+      97.48196411132812,
+      104.34865875789299
+    ],
+    "finite_vertices": true
+  },
+  "output_bounds": {
+    "min": [
+      -95.12658545089826,
+      0.0,
+      42.722698366799115
+    ],
+    "max": [
+      43.824155697069145,
+      97.48196411132812,
+      147.0713571246921
+    ],
+    "extent": [
+      138.9507411479674,
+      97.48196411132812,
+      104.34865875789299
+    ],
+    "center": [
+      -25.65121487691456,
+      48.74098205566406,
+      94.8970277457456
+    ],
+    "diagonal": 199.24528696343836
+  }
+}
