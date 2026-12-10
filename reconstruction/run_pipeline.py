@@ -63,9 +63,13 @@ def mesh_checkpoint_matches(mesh_glb: Path, mesh_report: Path, model_dir: Path) 
     try:
         report = read_json(mesh_report)
         hashes = report.get("model_sha256", {})
-        return bool(hashes) and all(
-            (model_dir / name).is_file() and hashes.get(name) == sha256_file(model_dir / name)
-            for name in ("cameras.bin", "images.bin", "points3D.bin")
+        return (
+            bool(hashes)
+            and report.get("output_sha256") == sha256_file(mesh_glb)
+            and all(
+                (model_dir / name).is_file() and hashes.get(name) == sha256_file(model_dir / name)
+                for name in ("cameras.bin", "images.bin", "points3D.bin")
+            )
         )
     except Exception:
         return False
@@ -79,6 +83,7 @@ def alignment_checkpoint_matches(aligned_glb: Path, alignment_report: Path, mesh
         return (
             report.get("input_sha256") == sha256_file(mesh_glb)
             and report.get("reference_sha256") == sha256_file(reference_glb)
+            and report.get("output_sha256") == sha256_file(aligned_glb)
             and report.get("status") == "success"
         )
     except Exception:
