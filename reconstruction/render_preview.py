@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out", type=Path, default=Path("/workspace/campus_preview.png"))
     parser.add_argument("--width", type=int, default=1280)
     parser.add_argument("--height", type=int, default=800)
-    parser.add_argument("--view", choices=("isometric", "front", "side"), default="isometric")
+    parser.add_argument("--view", choices=("isometric", "front", "side", "top"), default="isometric")
     parser.add_argument("--threads", type=int, default=2)
     return parser.parse_args()
 
@@ -78,6 +78,12 @@ def gather_geometry(scene: trimesh.Scene) -> tuple[np.ndarray, np.ndarray, np.nd
 
 
 def view_basis(view: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    if view == "top":
+        return (
+            np.asarray([0.0, 1.0, 0.0], dtype=np.float64),
+            np.asarray([1.0, 0.0, 0.0], dtype=np.float64),
+            np.asarray([0.0, 0.0, -1.0], dtype=np.float64),
+        )
     azimuth, elevation = {
         "isometric": (45.0, 28.0),
         "front": (0.0, 10.0),

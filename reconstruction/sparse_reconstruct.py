@@ -78,12 +78,12 @@ def model_is_usable(path: Path, minimum_points: int = 20) -> bool:
         return False
 
 
-def configure_mapping(threads: int, relaxed: bool) -> pycolmap.IncrementalPipelineOptions:
+def configure_mapping(threads: int, relaxed: bool, multiple_models: bool = True) -> pycolmap.IncrementalPipelineOptions:
     options = pycolmap.IncrementalPipelineOptions()
     options.num_threads = threads
     options.min_num_matches = 15
-    options.multiple_models = True
-    options.max_num_models = 3
+    options.multiple_models = multiple_models
+    options.max_num_models = 3 if multiple_models else 1
     options.min_model_size = 3
     options.random_seed = 0
     options.extract_colors = True
@@ -108,8 +108,9 @@ def run_mapping(
     output_path: Path,
     threads: int,
     relaxed: bool,
+    multiple_models: bool = True,
 ) -> tuple[dict[int, pycolmap.Reconstruction], dict[str, Any]]:
-    options = configure_mapping(threads, relaxed)
+    options = configure_mapping(threads, relaxed, multiple_models=multiple_models)
     options.image_path = frames_dir
     models = pycolmap.incremental_mapping(str(database_path), str(frames_dir), str(output_path), options)
     summaries = {int(model_id): reconstruction_summary(model) for model_id, model in models.items()}

@@ -32,6 +32,36 @@ def configure_threads(threads: int) -> dict[str, str]:
     return env
 
 
+COLMAP_TO_GLTF_ROTATION = np.diag([1.0, -1.0, -1.0])
+
+
+def colmap_to_gltf_transform() -> np.ndarray:
+    transform = np.eye(4, dtype=np.float64)
+    transform[:3, :3] = COLMAP_TO_GLTF_ROTATION
+    return transform
+
+
+def transform_points_and_normals(points: np.ndarray, normals: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray | None]:
+    points = np.asarray(points, dtype=np.float32) @ COLMAP_TO_GLTF_ROTATION.T
+    if normals is None:
+        return points, None
+    normals = np.asarray(normals, dtype=np.float32) @ COLMAP_TO_GLTF_ROTATION.T
+    return points, normals
+
+
+def scene_world_vertices(scene: trimesh.Scene) -> np.ndarray:
+    blocks: list[np.ndarray] = []
+    for node in scene.graph.nodes_geometry:
+        transform, geometry_name = scene.graph[node]
+        geometry = scene.geometry[geometry_name]
+        vertices = np.asarray(geometry.vertices, dtype=np.float64)
+        matrix = np.asarray(transform, dtype=np.float64)
+        blocks.append(vertices @ matrix[:3, :3].T + matrix[:3, 3])
+    if not blocks:
+        return np.empty((0, 3), dtype=np.float64)
+    return np.concatenate(blocks)
+
+
 def _json_default(value: Any) -> Any:
     if isinstance(value, Path):
         return str(value.resolve())

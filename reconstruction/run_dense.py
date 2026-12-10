@@ -18,7 +18,15 @@ import trimesh
 from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
 
-from common import bounds_record, configure_threads, read_json, scene_metrics, sha256_file, write_json
+from common import (
+    bounds_record,
+    configure_threads,
+    read_json,
+    scene_metrics,
+    sha256_file,
+    transform_points_and_normals,
+    write_json,
+)
 
 MODEL_NAME = "depth_anything_v2_small.onnx"
 MODEL_URLS = (
@@ -706,6 +714,7 @@ def main() -> None:
     del point_blocks, color_blocks, normal_blocks
     finite = np.isfinite(points).all(axis=1) & np.isfinite(normals).all(axis=1)
     points, colors, normals = points[finite], colors[finite], normals[finite]
+    points, normals = transform_points_and_normals(points, normals)
     finite_point_count = int(len(points))
     if len(points) > args.max_points:
         chosen = rng.choice(len(points), args.max_points, replace=False)
@@ -784,6 +793,7 @@ def main() -> None:
         "depth_model": model_metadata,
         "depth_input_size": input_size,
         "depth_interpretation": "relative inverse depth; larger values are nearer",
+        "coordinate_convention": "COLMAP X-right/Y-down/Z-forward converted to glTF Y-up with diag(1,-1,-1)",
         "successful_views": successful_views,
         "view_reports": view_reports,
         "raw_point_count": raw_point_count,
