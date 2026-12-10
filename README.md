@@ -21,6 +21,8 @@ python3 -m http.server 8000
 | `?view=campus` | 跳过「横琴·故事」开场，直接进入沙盘 |
 | `?nostory=1` | 与 `view=campus` 相同 |
 | `?model=simple` | 强制使用程序化体量；塔楼由 HD2 重建 |
+| `?model=reconstructed` | 优先使用实拍重建模型；缺失或加载失败时回退精模 |
+| `?pause=1` | 暂停自动渲染，配合 `window.__renderOnce()` 做稳定截图与 QA |
 | `?cam=aerial` | 指定初始机位 |
 | `?edit=1` | 启动后直接进入编辑模式 |
 | `?seed=20240601` | 指定程序化场景随机种子 |
@@ -40,7 +42,10 @@ http://localhost:8000/?view=campus&model=simple&cam=bird
 
 - `hd2.js` 从 v2.0 移植，在首帧编译前通过 `initHD2(window.__BRIDGE)` 初始化。
 - 默认模式仍加载 `campus_v150.glb`，保留 Blender 导出的 17 栋建筑与嵌入式 PBR 材质。
+- 左下角「模型」按钮可在 **Blender 精模 / 简约体量 / 实拍重建** 三模式间切换。
 - `?model=simple` 或精模加载失败时，使用 HD2 重建的程序化塔楼。
+- 实拍重建模式按完整场景展示，暂时关闭单栋标注、编辑、逐层展开和室内漫游，避免错配。
+- 重建模型缺失时自动保留当前可用模式，不影响网站访问。
 - v1.67 的 `cityFabric`、远山系统与街道家具通过桥接字段 `preserveBaseWorld: true` 保留，避免 HD2 重复覆盖。
 - HD2 负责程序化 PBR 材质、云层天空、树冠、地面、水面、后期参数与夜间自发光循环。
 - 调试状态：`window.__READY`、`window.__HD2_READY`、`window.__HD2`、`window.__BRIDGE`。
@@ -52,6 +57,11 @@ http://localhost:8000/?view=campus&model=simple&cam=bird
 ├── index.html                 # 场景、交互、UI、编辑器与启动入口
 ├── hd2.js                     # v2.0 HD2 渲染层
 ├── campus_v150.glb            # 默认 Blender 精模（内嵌贴图）
+├── campus_reconstructed.glb   # 实拍重建模型（生成后）
+├── reconstruction_report.json # 重建指标、对齐与校验报告（生成后）
+├── campus_preview.png         # 重建模型预览图（生成后）
+├── reconstruction/            # 视频抽帧、COLMAP、稠密融合与导出脚本
+├── source_videos/             # 原始实拍视频（大文件使用 Git LFS）
 ├── vendor/                    # Three.js r169 与本地 addons
 ├── game/                      # 角色、生活、故事、降雨与启动模块
 ├── blender_tools/             # Blender 建模、贴图生成与测试脚本
@@ -97,11 +107,20 @@ blender --background --factory-startup --python blender_tools/pipeline_test.py
 blender --background --factory-startup --python blender_tools/negative_test.py
 ```
 
+原始视频保存在 `source_videos/`，其中超过 GitHub 普通文件大小限制的视频通过 **Git LFS** 跟踪。克隆仓库后如有需要可执行：
+
+```bash
+git lfs install
+git lfs pull
+```
+
 ## 包体积策略
 
-清理前压缩包内容约 **84.8 MiB**；移除预览图、重复 GLB、测试产物、日志和缓存后，当前工作区约 **35.5 MiB**。
+网站运行包只需 `index.html`、`hd2.js`、`vendor/`、`game/` 与所需 GLB。`source_videos/` 和 `reconstruction/` 是重建开发资产，不属于网站部署依赖。
 
-- 运行包只保留根目录的 `campus_v150.glb`。
+- 默认运行包只保留根目录的 `campus_v150.glb`。
+- `campus_reconstructed.glb` 为可选实拍模型；缺失时网站自动回退。
+- 原始视频保存在 `source_videos/`，超过 GitHub 普通文件限制的文件由 Git LFS 管理。
 - `blender_tools/output/*.glb` 是重建产物，不纳入版本控制；重建后复制到根目录。
 - `preview/`、`blender_tools/preview/`、`_test/`、日志、缓存和临时 GLB 均由 `.gitignore` 排除。
 - `textures/` 与 `textures_pbr/` 保留为 Blender 构建输入，避免重建时依赖额外下载。
