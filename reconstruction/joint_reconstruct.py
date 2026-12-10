@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sqlite3
 from collections import Counter
@@ -143,16 +144,24 @@ def main() -> None:
             pass
 
     database_path = out / "database.db"
+    database_meta_path = out / "database_meta.json"
     attempt_root = out / "attempts"
     if attempt_root.exists():
         shutil.rmtree(attempt_root)
     attempt_root.mkdir(parents=True, exist_ok=True)
 
     database_ready = False
-    if args.resume and database_path.is_file():
+    if args.resume and database_path.is_file() and database_meta_path.is_file():
         try:
             counts = database_counts(database_path)
-            database_ready = counts["images"] == len(frames) and counts["keypoints"] > 0
+            metadata = read_json(database_meta_path)
+            database_ready = (
+                counts["images"] == len(frames)
+                and counts["keypoints"] > 0
+                and metadata.get("selection_sha256") == sha256_file(selection_path)
+                and metadata.get("manifest_sha256") == manifest_sha256
+                and metadata.get("image_names") == [entry["image"] for entry in frames]
+            )
         except Exception:
             database_ready = False
     if not database_ready:
@@ -189,6 +198,16 @@ def main() -> None:
         matching_options=matching,
         pairing_options=pairing,
         verification_options=geometry,
+    )
+    write_json(
+        database_meta_path,
+        {
+            "schema_version": 1,
+            "selection_sha256": sha256_file(selection_path),
+            "manifest_sha256": manifest_sha256,
+            "image_names": [entry["image"] for entry in frames],
+            "frame_count": len(frames),
+        },
     )
 
     attempts: list[dict[str, Any]] = []
@@ -289,10 +308,23 @@ def main() -> None:
         write_json(report_path, report)
         raise RuntimeError(f"Joint model failed cross-source gates; see {report_path}")
 
+    temporary_canonical = out / "sparse.tmp"
+    previous_canonical = out / "sparse.previous"
+    if temporary_canonical.exists():
+        shutil.rmtree(temporary_canonical)
+    if previous_canonical.exists():
+        shutil.rmtree(previous_canonical)
+    shutil.copytree(best_path, temporary_canonical)
     if canonical.parent.exists():
-        shutil.rmtree(canonical.parent)
-    canonical.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(best_path, canonical)
+        os.replace(canonical.parent, previous_canonical)
+    try:
+        os.replace(temporary_canonical, canonical)
+    except Exception:
+        if previous_canonical.exists() and not canonical.parent.exists():
+            os.replace(previous_canonical, canonical)
+        raise
+    if previous_canonical.exists():
+        shutil.rmtree(previous_canonical)
     local_selection = out / "selection.json"
     if selection_path.resolve() != local_selection.resolve():
         shutil.copy2(selection_path, local_selection)

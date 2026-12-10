@@ -93,7 +93,8 @@ def estimate_ground_plane(vertices: np.ndarray, rng: np.random.Generator) -> dic
     _, _, vectors = np.linalg.svd(centered, full_matrices=False)
     normal = normalized(vectors[-1])
     signed = (sample - inliers.mean(axis=0)) @ normal
-    if float(np.quantile(signed, 0.75)) < 0:
+    negative_extent, positive_extent = np.quantile(signed, [0.01, 0.99])
+    if float(positive_extent) < -float(negative_extent):
         normal *= -1.0
     all_distances = (vertices - inliers.mean(axis=0)) @ normal
     inlier_mask = np.abs(all_distances) <= threshold * 1.5

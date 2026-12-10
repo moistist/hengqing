@@ -32,12 +32,14 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def valid_selection(frames_dir: Path) -> bool:
+def valid_selection(frames_dir: Path, video: Path | None = None) -> bool:
     selection_path = frames_dir / "selection.json"
     if not selection_path.is_file():
         return False
     try:
         selection = read_json(selection_path)
+        if video is not None and selection.get("video_sha256") != sha256_file(video):
+            return False
         return bool(selection.get("frames")) and all((frames_dir / entry["image"]).is_file() for entry in selection["frames"])
     except Exception:
         return False
@@ -69,12 +71,16 @@ def mesh_checkpoint_matches(mesh_glb: Path, mesh_report: Path, model_dir: Path) 
         return False
 
 
-def alignment_checkpoint_matches(aligned_glb: Path, alignment_report: Path, mesh_glb: Path) -> bool:
-    if not aligned_glb.is_file() or not alignment_report.is_file() or not mesh_glb.is_file():
+def alignment_checkpoint_matches(aligned_glb: Path, alignment_report: Path, mesh_glb: Path, reference_glb: Path) -> bool:
+    if not aligned_glb.is_file() or not alignment_report.is_file() or not mesh_glb.is_file() or not reference_glb.is_file():
         return False
     try:
         report = read_json(alignment_report)
-        return report.get("input_sha256") == sha256_file(mesh_glb) and report.get("status") == "success"
+        return (
+            report.get("input_sha256") == sha256_file(mesh_glb)
+            and report.get("reference_sha256") == sha256_file(reference_glb)
+            and report.get("status") == "success"
+        )
     except Exception:
         return False
 
@@ -134,7 +140,7 @@ def main() -> None:
             "--video", str(video), "--out", str(frames_dir), "--source", source,
             "--max-frames", str(max_frames), "--max-dim", "1920", "--threads", str(args.threads),
         ]
-        if not (resume and valid_selection(frames_dir)):
+        if not (resume and valid_selection(frames_dir, video)):
             run_stage(f"{source} extract", command, joint_root / "logs" / f"{source}_extract.log", env)
         remember_command(f"{source}_extract", command)
         selections.append((source, frames_dir, selection_path))
@@ -212,7 +218,7 @@ def main() -> None:
         "--out", str(aligned_glb), "--source", "joint", "--report", str(alignment_report),
         "--threads", str(args.threads),
     ]
-    if not (resume and alignment_checkpoint_matches(aligned_glb, alignment_report, mesh_glb)):
+    if not (resume and alignment_checkpoint_matches(aligned_glb, alignment_report, mesh_glb, DEFAULT_REFERENCE)):
         run_stage("joint align", command, joint_root / "logs" / "joint_align.log", env)
     remember_command("joint_align", command)
     stage_reports["joint_alignment"] = str(alignment_report)
@@ -288,20 +294,31 @@ def main() -> None:
     write_json(candidate_report, report)
 
     if args.publish:
-        rollback_dir = joint_root / "rollback"
+        rollback_dir = joint_root / "rollback" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         rollback_dir.mkdir(parents=True, exist_ok=True)
-        for destination in (final_glb, final_report, final_preview, validation_report):
-            if destination.is_file():
-                rollback = rollback_dir / destination.name
-                if not rollback.exists():
-                    atomic_copy(destination, rollback)
-        atomic_copy(candidate_glb, final_glb)
-        atomic_copy(candidate_validation, validation_report)
-        atomic_copy(preview_paths["isometric"], final_preview)
-        report["output"] = final_glb
-        report["pipeline"]["published"] = True
-        report["pipeline"]["previews"]["isometric"]["path"] = final_preview
-        write_json(final_report, report)
+        destinations = (final_glb, final_report, final_preview, validation_report)
+        previous = {destination: rollback_dir / destination.name for destination in destinations if destination.is_file()}
+        for destination, rollback in previous.items():
+            atomic_copy(destination, rollback)
+        try:
+            atomic_copy(candidate_glb, final_glb)
+            published_validation = read_json(candidate_validation)
+            published_validation["file"] = final_glb
+            write_json(validation_report, published_validation)
+            atomic_copy(preview_paths["isometric"], final_preview)
+            report["output"] = final_glb
+            report["validation"] = published_validation
+            report["pipeline"]["published"] = True
+            report["pipeline"]["previews"]["isometric"]["path"] = final_preview
+            write_json(final_report, report)
+        except Exception:
+            for destination in destinations:
+                rollback = previous.get(destination)
+                if rollback is not None and rollback.is_file():
+                    atomic_copy(rollback, destination)
+                elif destination.is_file():
+                    destination.unlink()
+            raise
         print(f"\nPublished: {final_glb}")
         print(f"Report: {final_report}")
         print(f"Preview: {final_preview}")
