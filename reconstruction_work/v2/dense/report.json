@@ -1,0 +1,1226 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "source": {
+    "label": "v2"
+  },
+  "sparse_model": "/workspace/reconstruction_work/v2/sparse/sparse/0",
+  "sparse_model_sha256": {
+    "cameras.bin": "fdd54dcd951b63e0a0544aed0807faa7f7c843f6e84827acb6d48f54b670a74c",
+    "images.bin": "535267c5bda8247ead88b56eb4150c3dc225f4f7bbd2289f54d802d3dbfe873f",
+    "points3D.bin": "318376ca0443061716e2509bb483cafdbe742f66e7717a9c425ad3e27cf5da4e"
+  },
+  "settings": {
+    "sample_stride": 6,
+    "max_points_per_view": 20000,
+    "max_points": 1200000,
+    "voxel_size": null,
+    "poisson_depth": 11,
+    "depth_size": 518
+  },
+  "views": "/workspace/reconstruction_work/v2/frames/selection.json",
+  "selection_sha256": "5c68c48447e37bb4fc1171d6a9cd5215db61124daea769860de7ac7d7c036ec9",
+  "depth_model": {
+    "name": "depth_anything_v2_small.onnx",
+    "architecture": "Depth Anything V2 ViT-S small",
+    "source_url": "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx",
+    "download_url": "https://hf-mirror.com/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx",
+    "local_path": "/tmp/campus_recon/models/depth_anything_v2_small.onnx",
+    "size_bytes": 99060839,
+    "sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+    "checked_at_utc": "2026-12-10T02:46:47.702986+00:00"
+  },
+  "depth_input_size": [
+    518,
+    518
+  ],
+  "depth_interpretation": "relative inverse depth; larger values are nearer",
+  "successful_views": 60,
+  "view_reports": [
+    {
+      "image": "frame_000000.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16316,
+      "mask": {
+        "sparse_observations": 2518,
+        "valid_pixels": 16316,
+        "sky_like": 829,
+        "far_from_sparse": 180,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 3.548474241600209,
+      "observed_depth_max": 27.140820063879193
+    },
+    {
+      "image": "frame_000016.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16264,
+      "mask": {
+        "sparse_observations": 2926,
+        "valid_pixels": 16264,
+        "sky_like": 861,
+        "far_from_sparse": 200,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.8097133724521495,
+      "observed_depth_max": 27.379073929429275
+    },
+    {
+      "image": "frame_000032.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16157,
+      "mask": {
+        "sparse_observations": 3362,
+        "valid_pixels": 16157,
+        "sky_like": 799,
+        "far_from_sparse": 369,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.802448614024367,
+      "observed_depth_max": 27.7481043427289
+    },
+    {
+      "image": "frame_000049.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16136,
+      "mask": {
+        "sparse_observations": 3534,
+        "valid_pixels": 16136,
+        "sky_like": 762,
+        "far_from_sparse": 427,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.6567288539836107,
+      "observed_depth_max": 27.874375888852228
+    },
+    {
+      "image": "frame_000065.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16621,
+      "mask": {
+        "sparse_observations": 3620,
+        "valid_pixels": 16621,
+        "sky_like": 511,
+        "far_from_sparse": 193,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.1659001470545758,
+      "observed_depth_max": 27.835505631072895
+    },
+    {
+      "image": "frame_000081.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16495,
+      "mask": {
+        "sparse_observations": 3719,
+        "valid_pixels": 16495,
+        "sky_like": 560,
+        "far_from_sparse": 270,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.027094357391911,
+      "observed_depth_max": 27.477860993392554
+    },
+    {
+      "image": "frame_000098.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16710,
+      "mask": {
+        "sparse_observations": 3714,
+        "valid_pixels": 16710,
+        "sky_like": 566,
+        "far_from_sparse": 49,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.8991458627177094,
+      "observed_depth_max": 25.7610530167874
+    },
+    {
+      "image": "frame_000114.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16766,
+      "mask": {
+        "sparse_observations": 3773,
+        "valid_pixels": 16766,
+        "sky_like": 517,
+        "far_from_sparse": 42,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.6488338619560314,
+      "observed_depth_max": 23.510282140615768
+    },
+    {
+      "image": "frame_000131.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16856,
+      "mask": {
+        "sparse_observations": 3581,
+        "valid_pixels": 16856,
+        "sky_like": 469,
+        "far_from_sparse": 0,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.7169651572867068,
+      "observed_depth_max": 21.82742978197505
+    },
+    {
+      "image": "frame_000147.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16852,
+      "mask": {
+        "sparse_observations": 3394,
+        "valid_pixels": 16852,
+        "sky_like": 420,
+        "far_from_sparse": 53,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.610974911270266,
+      "observed_depth_max": 21.842584065637936
+    },
+    {
+      "image": "frame_000163.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16911,
+      "mask": {
+        "sparse_observations": 3759,
+        "valid_pixels": 16911,
+        "sky_like": 345,
+        "far_from_sparse": 69,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 3.342304537457383,
+      "observed_depth_max": 14.318667316240134
+    },
+    {
+      "image": "frame_000180.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16804,
+      "mask": {
+        "sparse_observations": 3810,
+        "valid_pixels": 16804,
+        "sky_like": 369,
+        "far_from_sparse": 152,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.809707186171243,
+      "observed_depth_max": 21.496728592363322
+    },
+    {
+      "image": "frame_000196.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16875,
+      "mask": {
+        "sparse_observations": 3734,
+        "valid_pixels": 16875,
+        "sky_like": 321,
+        "far_from_sparse": 129,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.6549261485456772,
+      "observed_depth_max": 14.434980630832316
+    },
+    {
+      "image": "frame_000213.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16922,
+      "mask": {
+        "sparse_observations": 3345,
+        "valid_pixels": 16922,
+        "sky_like": 329,
+        "far_from_sparse": 74,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.5352980597148205,
+      "observed_depth_max": 8.628655800327092
+    },
+    {
+      "image": "frame_000229.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16786,
+      "mask": {
+        "sparse_observations": 3150,
+        "valid_pixels": 16786,
+        "sky_like": 334,
+        "far_from_sparse": 205,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.290719554621806,
+      "observed_depth_max": 20.249812073491178
+    },
+    {
+      "image": "frame_000245.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16791,
+      "mask": {
+        "sparse_observations": 3058,
+        "valid_pixels": 16791,
+        "sky_like": 310,
+        "far_from_sparse": 224,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.2541883185661653,
+      "observed_depth_max": 7.267145116130805
+    },
+    {
+      "image": "frame_000262.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16868,
+      "mask": {
+        "sparse_observations": 2742,
+        "valid_pixels": 16868,
+        "sky_like": 284,
+        "far_from_sparse": 173,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.659386844257138,
+      "observed_depth_max": 20.20612114354234
+    },
+    {
+      "image": "frame_000278.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16985,
+      "mask": {
+        "sparse_observations": 2457,
+        "valid_pixels": 16985,
+        "sky_like": 326,
+        "far_from_sparse": 14,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.0004143006366366,
+      "observed_depth_max": 19.982276625579882
+    },
+    {
+      "image": "frame_000295.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16889,
+      "mask": {
+        "sparse_observations": 2847,
+        "valid_pixels": 16889,
+        "sky_like": 417,
+        "far_from_sparse": 19,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.0253974782601047,
+      "observed_depth_max": 20.260431392147684
+    },
+    {
+      "image": "frame_000311.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16909,
+      "mask": {
+        "sparse_observations": 2917,
+        "valid_pixels": 16909,
+        "sky_like": 385,
+        "far_from_sparse": 31,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.895557165002466,
+      "observed_depth_max": 20.336005444468647
+    },
+    {
+      "image": "frame_000327.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16730,
+      "mask": {
+        "sparse_observations": 2765,
+        "valid_pixels": 16730,
+        "sky_like": 374,
+        "far_from_sparse": 221,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.8676135824801143,
+      "observed_depth_max": 20.609065211364697
+    },
+    {
+      "image": "frame_000344.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16551,
+      "mask": {
+        "sparse_observations": 2089,
+        "valid_pixels": 16551,
+        "sky_like": 313,
+        "far_from_sparse": 461,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.5719862784593315,
+      "observed_depth_max": 20.956632755623826
+    },
+    {
+      "image": "frame_000360.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16706,
+      "mask": {
+        "sparse_observations": 2467,
+        "valid_pixels": 16706,
+        "sky_like": 261,
+        "far_from_sparse": 358,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.576982168698104,
+      "observed_depth_max": 21.99815794466956
+    },
+    {
+      "image": "frame_000376.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16286,
+      "mask": {
+        "sparse_observations": 2615,
+        "valid_pixels": 16286,
+        "sky_like": 283,
+        "far_from_sparse": 756,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.58144127227034,
+      "observed_depth_max": 22.356613798075934
+    },
+    {
+      "image": "frame_000393.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16579,
+      "mask": {
+        "sparse_observations": 2925,
+        "valid_pixels": 16579,
+        "sky_like": 334,
+        "far_from_sparse": 412,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 3.152718682382487,
+      "observed_depth_max": 23.873320702117553
+    },
+    {
+      "image": "frame_000409.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16783,
+      "mask": {
+        "sparse_observations": 2941,
+        "valid_pixels": 16783,
+        "sky_like": 346,
+        "far_from_sparse": 196,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.63830892996694,
+      "observed_depth_max": 28.373484859677458
+    },
+    {
+      "image": "frame_000426.png",
+      "status": "ok",
+      "method": "relative_depth_ransac",
+      "fit": {
+        "method": "ransac_inverse_depth",
+        "relative_depth_center": 0.5359461977286917,
+        "relative_depth_scale": 0.00028093304703474017,
+        "inverse_depth_center": 0.18923229485827378,
+        "inverse_depth_scale": 0.03898513514586502,
+        "normalized_slope": 0.05015918551550762,
+        "normalized_intercept": -0.22135445649598037,
+        "samples": 2853,
+        "inliers": 819,
+        "inlier_ratio": 0.2870662460567823,
+        "normalized_rmse": 0.13688285872146735
+      },
+      "sample_stride": null,
+      "backprojected_points": 3330,
+      "mask": {
+        "invalid_or_range": 0,
+        "sky_like": 45803
+      },
+      "observed_depth_min": 2.033874045168909,
+      "observed_depth_max": 23.545072492894505
+    },
+    {
+      "image": "frame_000442.png",
+      "status": "ok",
+      "method": "relative_depth_ransac",
+      "fit": {
+        "method": "ransac_inverse_depth",
+        "relative_depth_center": 0.2814679230353482,
+        "relative_depth_scale": 0.009101759229514499,
+        "inverse_depth_center": 0.18622525006007828,
+        "inverse_depth_scale": 0.03939891639912346,
+        "normalized_slope": 0.02174831474835978,
+        "normalized_intercept": -0.1965843640449896,
+        "samples": 2557,
+        "inliers": 748,
+        "inlier_ratio": 0.29253030895580756,
+        "normalized_rmse": 0.1262751606544199
+      },
+      "sample_stride": null,
+      "backprojected_points": 16451,
+      "mask": {
+        "invalid_or_range": 0,
+        "sky_like": 54610
+      },
+      "observed_depth_min": 1.3340210015360812,
+      "observed_depth_max": 27.133410077247145
+    },
+    {
+      "image": "frame_000458.png",
+      "status": "ok",
+      "method": "relative_depth_ransac",
+      "fit": {
+        "method": "ransac_inverse_depth",
+        "relative_depth_center": 0.3611368681374425,
+        "relative_depth_scale": 0.0010057714583599556,
+        "inverse_depth_center": 0.18538256000050468,
+        "inverse_depth_scale": 0.034742149576923884,
+        "normalized_slope": 0.02831239510443487,
+        "normalized_intercept": -0.29947916544161046,
+        "samples": 2572,
+        "inliers": 695,
+        "inlier_ratio": 0.2702177293934681,
+        "normalized_rmse": 0.13216664504376027
+      },
+      "sample_stride": null,
+      "backprojected_points": 13096,
+      "mask": {
+        "invalid_or_range": 0,
+        "sky_like": 57608
+      },
+      "observed_depth_min": 1.5192758370892372,
+      "observed_depth_max": 24.997302628758217
+    },
+    {
+      "image": "frame_000475.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16530,
+      "mask": {
+        "sparse_observations": 3855,
+        "valid_pixels": 16530,
+        "sky_like": 707,
+        "far_from_sparse": 88,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.5489292432959747,
+      "observed_depth_max": 29.938562466897316
+    },
+    {
+      "image": "frame_000491.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16172,
+      "mask": {
+        "sparse_observations": 4380,
+        "valid_pixels": 16172,
+        "sky_like": 675,
+        "far_from_sparse": 478,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 3.0550414430799635,
+      "observed_depth_max": 25.777466480841
+    },
+    {
+      "image": "frame_000508.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16000,
+      "mask": {
+        "sparse_observations": 4563,
+        "valid_pixels": 16000,
+        "sky_like": 564,
+        "far_from_sparse": 761,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.0451283697323683,
+      "observed_depth_max": 25.870737678311446
+    },
+    {
+      "image": "frame_000524.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15426,
+      "mask": {
+        "sparse_observations": 4573,
+        "valid_pixels": 15426,
+        "sky_like": 500,
+        "far_from_sparse": 1399,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.338432509967957,
+      "observed_depth_max": 25.620226455889405
+    },
+    {
+      "image": "frame_000540.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 14921,
+      "mask": {
+        "sparse_observations": 4137,
+        "valid_pixels": 14921,
+        "sky_like": 472,
+        "far_from_sparse": 1932,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.108906880357608,
+      "observed_depth_max": 25.391780410752162
+    },
+    {
+      "image": "frame_000557.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15044,
+      "mask": {
+        "sparse_observations": 3735,
+        "valid_pixels": 15044,
+        "sky_like": 403,
+        "far_from_sparse": 1878,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.1048743642765337,
+      "observed_depth_max": 24.97714875483626
+    },
+    {
+      "image": "frame_000573.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15240,
+      "mask": {
+        "sparse_observations": 4140,
+        "valid_pixels": 15240,
+        "sky_like": 368,
+        "far_from_sparse": 1717,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.0628799953550592,
+      "observed_depth_max": 19.42489348137658
+    },
+    {
+      "image": "frame_000590.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15140,
+      "mask": {
+        "sparse_observations": 4075,
+        "valid_pixels": 15140,
+        "sky_like": 312,
+        "far_from_sparse": 1873,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.6069865671847443,
+      "observed_depth_max": 14.336838936303067
+    },
+    {
+      "image": "frame_000606.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15430,
+      "mask": {
+        "sparse_observations": 4112,
+        "valid_pixels": 15430,
+        "sky_like": 327,
+        "far_from_sparse": 1568,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 3.036606841369366,
+      "observed_depth_max": 11.968537303414859
+    },
+    {
+      "image": "frame_000622.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15902,
+      "mask": {
+        "sparse_observations": 3713,
+        "valid_pixels": 15902,
+        "sky_like": 338,
+        "far_from_sparse": 1085,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.5029122560971127,
+      "observed_depth_max": 11.976742029643267
+    },
+    {
+      "image": "frame_000639.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15849,
+      "mask": {
+        "sparse_observations": 3554,
+        "valid_pixels": 15849,
+        "sky_like": 282,
+        "far_from_sparse": 1194,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.9406662329820776,
+      "observed_depth_max": 11.465890936387359
+    },
+    {
+      "image": "frame_000655.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15898,
+      "mask": {
+        "sparse_observations": 3599,
+        "valid_pixels": 15898,
+        "sky_like": 259,
+        "far_from_sparse": 1168,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.7734707188195222,
+      "observed_depth_max": 11.858725945815456
+    },
+    {
+      "image": "frame_000671.png",
+      "status": "ok",
+      "method": "relative_depth_ransac",
+      "fit": {
+        "method": "ransac_inverse_depth",
+        "relative_depth_center": 0.4135830192066292,
+        "relative_depth_scale": 0.00017749151677418624,
+        "inverse_depth_center": 0.20170556326405736,
+        "inverse_depth_scale": 0.03087729760024037,
+        "normalized_slope": -0.004817524499210073,
+        "normalized_intercept": 0.5193633740587096,
+        "samples": 3438,
+        "inliers": 822,
+        "inlier_ratio": 0.23909249563699825,
+        "normalized_rmse": 0.11287048975435846
+      },
+      "sample_stride": null,
+      "backprojected_points": 11955,
+      "mask": {
+        "invalid_or_range": 0,
+        "sky_like": 30635
+      },
+      "observed_depth_min": 2.120669466880415,
+      "observed_depth_max": 12.102342491403409
+    },
+    {
+      "image": "frame_000688.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16042,
+      "mask": {
+        "sparse_observations": 2547,
+        "valid_pixels": 16042,
+        "sky_like": 234,
+        "far_from_sparse": 1049,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.1843154644488372,
+      "observed_depth_max": 11.431529555174356
+    },
+    {
+      "image": "frame_000704.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15881,
+      "mask": {
+        "sparse_observations": 3460,
+        "valid_pixels": 15881,
+        "sky_like": 216,
+        "far_from_sparse": 1228,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.106055768883526,
+      "observed_depth_max": 10.92455482507226
+    },
+    {
+      "image": "frame_000721.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15833,
+      "mask": {
+        "sparse_observations": 3258,
+        "valid_pixels": 15833,
+        "sky_like": 251,
+        "far_from_sparse": 1241,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 2.804728580561425,
+      "observed_depth_max": 10.679525407639705
+    },
+    {
+      "image": "frame_000737.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15901,
+      "mask": {
+        "sparse_observations": 2590,
+        "valid_pixels": 15901,
+        "sky_like": 262,
+        "far_from_sparse": 1162,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.3592440847840956,
+      "observed_depth_max": 15.713316677513221
+    },
+    {
+      "image": "frame_000753.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15934,
+      "mask": {
+        "sparse_observations": 3584,
+        "valid_pixels": 15934,
+        "sky_like": 272,
+        "far_from_sparse": 1119,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.4572324609846545,
+      "observed_depth_max": 16.86332092855729
+    },
+    {
+      "image": "frame_000770.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15897,
+      "mask": {
+        "sparse_observations": 3219,
+        "valid_pixels": 15897,
+        "sky_like": 294,
+        "far_from_sparse": 1134,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.7916390928402615,
+      "observed_depth_max": 17.192006095735152
+    },
+    {
+      "image": "frame_000786.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16307,
+      "mask": {
+        "sparse_observations": 3474,
+        "valid_pixels": 16307,
+        "sky_like": 287,
+        "far_from_sparse": 731,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.3133618043054902,
+      "observed_depth_max": 22.036706814309884
+    },
+    {
+      "image": "frame_000803.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16356,
+      "mask": {
+        "sparse_observations": 3399,
+        "valid_pixels": 16356,
+        "sky_like": 276,
+        "far_from_sparse": 693,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.7039979645415082,
+      "observed_depth_max": 22.892622612774105
+    },
+    {
+      "image": "frame_000819.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16670,
+      "mask": {
+        "sparse_observations": 2912,
+        "valid_pixels": 16670,
+        "sky_like": 302,
+        "far_from_sparse": 353,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.6874636456932706,
+      "observed_depth_max": 23.14205662383219
+    },
+    {
+      "image": "frame_000835.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16823,
+      "mask": {
+        "sparse_observations": 3044,
+        "valid_pixels": 16823,
+        "sky_like": 277,
+        "far_from_sparse": 225,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.0271623021051453,
+      "observed_depth_max": 24.06648623625792
+    },
+    {
+      "image": "frame_000852.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16635,
+      "mask": {
+        "sparse_observations": 3251,
+        "valid_pixels": 16635,
+        "sky_like": 243,
+        "far_from_sparse": 447,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.2269989902236382,
+      "observed_depth_max": 24.869054160895537
+    },
+    {
+      "image": "frame_000868.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16715,
+      "mask": {
+        "sparse_observations": 3385,
+        "valid_pixels": 16715,
+        "sky_like": 253,
+        "far_from_sparse": 357,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.406370298072619,
+      "observed_depth_max": 27.958503926109273
+    },
+    {
+      "image": "frame_000885.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16948,
+      "mask": {
+        "sparse_observations": 3477,
+        "valid_pixels": 16948,
+        "sky_like": 250,
+        "far_from_sparse": 127,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.223681994024486,
+      "observed_depth_max": 28.235779878284383
+    },
+    {
+      "image": "frame_000901.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 17073,
+      "mask": {
+        "sparse_observations": 3296,
+        "valid_pixels": 17073,
+        "sky_like": 239,
+        "far_from_sparse": 13,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 0.9586732293067572,
+      "observed_depth_max": 28.600197819363782
+    },
+    {
+      "image": "frame_000917.png",
+      "status": "ok",
+      "method": "relative_depth_ransac",
+      "fit": {
+        "method": "ransac_inverse_depth",
+        "relative_depth_center": 0.5700754159315835,
+        "relative_depth_scale": 0.0005656772848711771,
+        "inverse_depth_center": 0.2349145485774631,
+        "inverse_depth_scale": 0.05236098788082025,
+        "normalized_slope": 0.09989339326771199,
+        "normalized_intercept": 0.3249387714351031,
+        "samples": 2964,
+        "inliers": 810,
+        "inlier_ratio": 0.2732793522267207,
+        "normalized_rmse": 0.1376327019841465
+      },
+      "sample_stride": null,
+      "backprojected_points": 1902,
+      "mask": {
+        "invalid_or_range": 0,
+        "sky_like": 27236
+      },
+      "observed_depth_min": 1.4383572783302896,
+      "observed_depth_max": 28.97734683629537
+    },
+    {
+      "image": "frame_000934.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 16390,
+      "mask": {
+        "sparse_observations": 2867,
+        "valid_pixels": 16390,
+        "sky_like": 292,
+        "far_from_sparse": 643,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 1.2115103464871613,
+      "observed_depth_max": 29.20075297988182
+    },
+    {
+      "image": "frame_000950.png",
+      "status": "ok",
+      "method": "relative_depth_ransac",
+      "fit": {
+        "method": "ransac_inverse_depth",
+        "relative_depth_center": 0.4755431506151807,
+        "relative_depth_scale": 0.0003582131797881948,
+        "inverse_depth_center": 0.22877551328901682,
+        "inverse_depth_scale": 0.04678845772785523,
+        "normalized_slope": 0.09581401069443267,
+        "normalized_intercept": 0.3853230621379906,
+        "samples": 2263,
+        "inliers": 610,
+        "inlier_ratio": 0.2695536897923111,
+        "normalized_rmse": 0.13498043253135486
+      },
+      "sample_stride": null,
+      "backprojected_points": 1493,
+      "mask": {
+        "invalid_or_range": 0,
+        "sky_like": 53236
+      },
+      "observed_depth_min": 3.304558835118968,
+      "observed_depth_max": 29.14129864336323
+    },
+    {
+      "image": "frame_000967.png",
+      "status": "ok",
+      "method": "sparse_guided_nearest_depth",
+      "fit": null,
+      "sample_stride": 11,
+      "backprojected_points": 15876,
+      "mask": {
+        "sparse_observations": 2090,
+        "valid_pixels": 15876,
+        "sky_like": 454,
+        "far_from_sparse": 995,
+        "sample_stride": 11,
+        "max_sparse_distance_px": 176.23257360658386
+      },
+      "observed_depth_min": 3.396006698956505,
+      "observed_depth_max": 29.074291651905174
+    }
+  ],
+  "raw_point_count": 930608,
+  "finite_point_count": 930608,
+  "points_after_global_cap": 930608,
+  "voxel_filter": {
+    "input_points": 930608,
+    "voxel_size": 0.23780136491237294,
+    "occupied_voxels": 39231,
+    "voxel_points": 39231
+  },
+  "outlier_filter": {
+    "input_points": 39231,
+    "output_points": 36939,
+    "removed": 2292,
+    "neighbors": 13,
+    "median_neighbor_distance": 0.3170736366535233,
+    "threshold": 0.5724759773671388
+  },
+  "point_cloud": "/workspace/reconstruction_work/v2/dense/points.ply",
+  "point_cloud_sha256": "d6ad7586685bd390d4c04298a26954b11fe38337f4918292e9430486d8f012bc",
+  "poisson": {
+    "implementation": "pycolmap.poisson_meshing",
+    "input_format": "binary PLY points with normals and RGB",
+    "depth": 11,
+    "trim": 0.0,
+    "nonfinite_faces_removed": 0,
+    "out_of_bounds_faces_removed": 0,
+    "error": null
+  },
+  "mesh": {
+    "mesh_count": 1,
+    "vertex_count": 89095,
+    "face_count": 177695,
+    "bounds_min": [
+      -18.120946884155273,
+      -17.248374938964844,
+      -18.648681640625
+    ],
+    "bounds_max": [
+      29.204313278198242,
+      27.048660278320312,
+      22.67662811279297
+    ],
+    "bounds_extent": [
+      47.325260162353516,
+      44.297035217285156,
+      41.32530975341797
+    ],
+    "finite_vertices": true
+  },
+  "glb": "/workspace/reconstruction_work/v2/dense/reconstructed.glb",
+  "glb_sha256": "32a0b4b5dc67bd70e1111a678cf8a12104b9b38e799c2197bcff554c6fa2e3e4",
+  "elapsed_seconds": 81.82328152656555,
+  "limitations": [
+    "Dense rays use the pinhole calibration matrix; radial distortion is not explicitly removed per pixel.",
+    "Sky masking is deliberately conservative and may remove some bright low-saturation surfaces.",
+    "Relative depth scale is anchored independently per view by sparse inverse-depth RANSAC."
+  ]
+}
