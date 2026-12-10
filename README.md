@@ -44,7 +44,7 @@ http://localhost:8000/?view=campus&model=simple&cam=bird
 - 默认模式仍加载 `campus_v150.glb`，保留 Blender 导出的 17 栋建筑与嵌入式 PBR 材质。
 - 左下角「模型」按钮可在 **Blender 精模 / 简约体量 / 实拍重建** 三模式间切换。
 - `?model=simple` 或精模加载失败时，使用 HD2 重建的程序化塔楼。
-- 实拍重建模式按完整场景展示，暂时关闭单栋标注、编辑、逐层展开和室内漫游，避免错配。
+- 实拍重建模式切换为独立展台，隐藏数字校园环境与图例，并自动框选重建模型；暂时关闭单栋标注、编辑、逐层展开和室内漫游。
 - 重建模型缺失时自动保留当前可用模式，不影响网站访问。
 - v1.67 的 `cityFabric`、远山系统与街道家具通过桥接字段 `preserveBaseWorld: true` 保留，避免 HD2 重复覆盖。
 - HD2 负责程序化 PBR 材质、云层天空、树冠、地面、水面、后期参数与夜间自发光循环。
@@ -60,7 +60,9 @@ http://localhost:8000/?view=campus&model=simple&cam=bird
 ├── campus_reconstructed.glb   # 实拍重建模型（生成后）
 ├── reconstruction_report.json # 重建指标、对齐与校验报告（生成后）
 ├── campus_preview.png         # 重建模型预览图（生成后）
-├── reconstruction/            # 视频抽帧、COLMAP、稠密融合与导出脚本
+├── validation.json            # 最终 GLB 结构与网格校验报告
+├── reconstruction/            # 视频抽帧、COLMAP、网格化与导出脚本
+├── reconstruction_work/       # 已提交的重建阶段检查点（GLB/模型使用 Git LFS）
 ├── source_videos/             # 原始实拍视频（大文件使用 Git LFS）
 ├── vendor/                    # Three.js r169 与本地 addons
 ├── game/                      # 角色、生活、故事、降雨与启动模块
@@ -116,20 +118,23 @@ git lfs pull
 
 ## 重新生成实拍重建模型
 
-重建脚本位于 `reconstruction/`，按顺序执行视频抽帧、COLMAP 稀疏重建、Depth Anything V2 相对深度估计、Poisson 网格化、参考模型对齐、合并、校验和 CPU 预览。依赖版本见 `reconstruction/requirements.txt`。
+重建脚本位于 `reconstruction/`，按顺序执行视频抽帧、COLMAP 稀疏重建、Poisson 网格化、参考模型对齐、合并、校验和 CPU 预览。默认使用稀疏点云直接网格化；`--mesh-source dense` 可启用 Depth Anything V2 相对深度与稀疏几何引导的稠密回退流程。依赖版本见 `reconstruction/requirements.txt`。
 
 ```bash
 python3 -m pip install -r reconstruction/requirements.txt
-python3 reconstruction/run_pipeline.py --work-root /tmp/campus_recon --threads 2
+python3 reconstruction/run_pipeline.py --work-root /workspace/reconstruction_work --threads 2
 ```
 
 正式输出：
 
 - `campus_reconstructed.glb`：网站「实拍重建」模式加载的模型
-- `reconstruction_report.json`：来源视频、深度模型、网格指标、对齐、SHA256 与校验信息
+- `reconstruction_report.json`：来源视频、网格来源、网格指标、对齐、SHA256 与校验信息
 - `campus_preview.png`：1280×800 的确定性 CPU 预览图
+- `validation.json`：GLB 容器、顶点、面索引、有限坐标与边界校验
 
-中间帧、稀疏模型、点云和阶段日志保存在 `/tmp/campus_recon/`，不进入网站运行包。重建仅提供相对尺度，未做物理标定；稠密反投影使用针孔内参，未逐像素消除径向畸变。
+当前正式模型由两段视频各 60 帧的稀疏重建融合而成，共 2 个网格、355,052 个顶点、713,874 个三角面，文件大小 14,249,548 字节（约 13.6 MiB），SHA256 为 `90840a720de2b0dc967c23be12597c015d042c28f4a228aa239a30c7a47c4506`。
+
+`reconstruction_work/` 保存可恢复的稀疏模型、网格和阶段报告，关键二进制文件由 Git LFS 跟踪；抽帧图片、数据库、点云和日志可重新生成，已由 `.gitignore` 排除。每个阶段完成后应提交并推送检查点，避免容器失效导致重复计算。重建仅提供相对尺度，未做物理标定；稀疏 Poisson 表面仍可能保留噪声、孔洞和离群碎块。
 
 ## 包体积策略
 
@@ -137,6 +142,7 @@ python3 reconstruction/run_pipeline.py --work-root /tmp/campus_recon --threads 2
 
 - 默认运行包只保留根目录的 `campus_v150.glb`。
 - `campus_reconstructed.glb` 为可选实拍模型；缺失时网站自动回退。
+- `reconstruction_work/` 是重建开发检查点，不属于网站部署依赖；其中 GLB 和 COLMAP 二进制模型由 Git LFS 管理。
 - 原始视频保存在 `source_videos/`，超过 GitHub 普通文件限制的文件由 Git LFS 管理。
 - `blender_tools/output/*.glb` 是重建产物，不纳入版本控制；重建后复制到根目录。
 - `preview/`、`blender_tools/preview/`、`_test/`、日志、缓存和临时 GLB 均由 `.gitignore` 排除。

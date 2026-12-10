@@ -23,7 +23,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--force", action="store_true", help="Disable resume and recompute stages")
-    parser.add_argument("--smoke", action="store_true", help="Use six views and small dense settings under /tmp/campus_recon/smoke")
+    parser.add_argument("--smoke", action="store_true", help="Use six views and small mesh settings under /tmp/campus_recon/smoke")
+    parser.add_argument("--mesh-source", choices=("sparse", "dense"), default="sparse", help="Mesh source used for final alignment")
     return parser.parse_args()
 
 
@@ -66,7 +67,7 @@ def main() -> None:
     model_path = args.work_root.resolve() / "models" / "depth_anything_v2_small.onnx"
     max_frames = 6 if smoke else 60
     max_points = 60000 if smoke else 1200000
-    poisson_depth = 9 if smoke else 11
+    poisson_depth = 9 if smoke else 10
     preview_size = (800, 500) if smoke else (1280, 800)
     commands: list[dict[str, str]] = []
     if resume and final_report.is_file():
@@ -88,9 +89,13 @@ def main() -> None:
         selection_path = frames_dir / "selection.json"
         sparse_dir = source_root / "sparse"
         dense_dir = source_root / "dense"
+        sparse_mesh_dir = source_root / "sparse_mesh"
         aligned_glb = source_root / "aligned.glb"
         alignment_report = source_root / "alignment.json"
         dense_glb = dense_dir / "reconstructed.glb"
+        sparse_mesh_glb = sparse_mesh_dir / "reconstructed.glb"
+        mesh_glb = sparse_mesh_glb if args.mesh_source == "sparse" else dense_glb
+        mesh_report = (sparse_mesh_dir if args.mesh_source == "sparse" else dense_dir) / "report.json"
 
         command = [
             sys.executable, str(SCRIPT_DIR / "extract_frames.py"),
@@ -121,42 +126,60 @@ def main() -> None:
         stage_reports[f"{source}_frames"] = str(selection_path)
         stage_reports[f"{source}_sparse"] = str(sparse_report)
 
-        dense_inputs = [
-            selection_path,
-            sparse_dir / "sparse" / "0" / "points3D.bin",
-            sparse_dir / "sparse" / "0" / "images.bin",
-            sparse_dir / "sparse" / "0" / "cameras.bin",
-        ]
-        dense_ready = (
-            dense_glb.is_file()
-            and (dense_dir / "report.json").is_file()
-            and all(path.is_file() for path in dense_inputs)
-            and dense_glb.stat().st_mtime >= max(path.stat().st_mtime for path in dense_inputs)
+        if args.mesh_source == "sparse":
+            mesh_inputs = [
+                selection_path,
+                sparse_dir / "sparse" / "0" / "points3D.bin",
+                sparse_dir / "sparse" / "0" / "images.bin",
+                sparse_dir / "sparse" / "0" / "cameras.bin",
+            ]
+            command = [
+                sys.executable, str(SCRIPT_DIR / "mesh_sparse.py"),
+                "--model", str(sparse_dir / "sparse" / "0"), "--out", str(sparse_mesh_glb),
+                "--report", str(mesh_report), "--source", source,
+                "--depth", str(poisson_depth), "--threads", str(args.threads),
+            ]
+            stage_name = f"{source} sparse mesh"
+            log_name = "sparse_mesh.log"
+        else:
+            mesh_inputs = [
+                selection_path,
+                sparse_dir / "sparse" / "0" / "points3D.bin",
+                sparse_dir / "sparse" / "0" / "images.bin",
+                sparse_dir / "sparse" / "0" / "cameras.bin",
+            ]
+            command = [
+                sys.executable, str(SCRIPT_DIR / "run_dense.py"),
+                "--dense", str(sparse_dir / "sparse" / "0"), "--out", str(dense_dir),
+                "--source", source, "--views", str(frames_dir), "--model", str(model_path),
+                "--max-points", str(max_points), "--poisson-depth", str(poisson_depth),
+                "--threads", str(args.threads),
+            ]
+            if resume:
+                command.append("--resume")
+            stage_name = f"{source} dense"
+            log_name = "dense.log"
+        mesh_ready = (
+            mesh_glb.is_file()
+            and mesh_report.is_file()
+            and all(path.is_file() for path in mesh_inputs)
+            and mesh_glb.stat().st_mtime >= max(path.stat().st_mtime for path in mesh_inputs)
         )
-        command = [
-            sys.executable, str(SCRIPT_DIR / "run_dense.py"),
-            "--dense", str(sparse_dir / "sparse" / "0"), "--out", str(dense_dir),
-            "--source", source, "--views", str(frames_dir), "--model", str(model_path),
-            "--max-points", str(max_points), "--poisson-depth", str(poisson_depth),
-            "--threads", str(args.threads),
-        ]
-        if resume:
-            command.append("--resume")
-        if not (resume and dense_ready):
-            run_stage(f"{source} dense", command, source_root / "dense.log", env)
-        remember_command(f"{source}_dense", command)
-        stage_reports[f"{source}_dense"] = str(dense_dir / "report.json")
+        if not (resume and mesh_ready):
+            run_stage(stage_name, command, source_root / log_name, env)
+        remember_command(f"{source}_mesh", command)
+        stage_reports[f"{source}_mesh"] = str(mesh_report)
 
         aligned_ready = (
             aligned_glb.is_file()
             and alignment_report.is_file()
-            and dense_glb.is_file()
-            and aligned_glb.stat().st_mtime >= dense_glb.stat().st_mtime
-            and alignment_report.stat().st_mtime >= dense_glb.stat().st_mtime
+            and mesh_glb.is_file()
+            and aligned_glb.stat().st_mtime >= mesh_glb.stat().st_mtime
+            and alignment_report.stat().st_mtime >= mesh_glb.stat().st_mtime
         )
         command = [
             sys.executable, str(SCRIPT_DIR / "align_models.py"),
-            "--input", str(dense_glb), "--reference", str(DEFAULT_REFERENCE),
+            "--input", str(mesh_glb), "--reference", str(DEFAULT_REFERENCE),
             "--out", str(aligned_glb), "--source", source, "--report", str(alignment_report),
             "--threads", str(args.threads),
         ]
@@ -217,6 +240,7 @@ def main() -> None:
         "threads": args.threads,
         "resume_enabled": resume,
         "max_frames_per_video": max_frames,
+        "mesh_source": args.mesh_source,
         "max_dense_points": max_points,
         "poisson_depth": poisson_depth,
         "stage_reports": stage_reports,

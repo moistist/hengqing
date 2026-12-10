@@ -25,6 +25,7 @@
 
   /* 控制面板 */
   #panel{position:fixed;left:20px;bottom:20px;z-index:10;display:flex;flex-direction:column;gap:8px;}
+  body.recon-mode #panel .row:not(.recon-keep){display:none!important;}
   .row{display:flex;gap:6px;flex-wrap:wrap;}
   button{
     appearance:none;border:1px solid rgba(255,255,255,.28);
@@ -246,7 +247,7 @@
     <span>时刻</span>
     <input id="timeSlider" type="range" min="0" max="24" step="0.05" value="10.15" />
   </div>
-  <div class="row">
+  <div class="row recon-keep">
     <button id="btnEdit" class="accent">沙盘编辑：关</button>
     <button id="btnModel">模型：Blender 精模</button>
     <button id="btnReset">恢复默认布局</button>
@@ -5391,6 +5392,9 @@ let RECON_ROOT = null;
 let RECON_LOADING = false;
 let RECON_PROMISE = null;
 let RECON_ERROR = null;
+let RECON_HIDDEN_ROOTS = [];
+let RECON_CAMERA_STATE = null;
+let RECON_GROUND = null;
 window.__MODEL_MODE = MODEL_MODE;
 window.__RECON_READY = { loaded: false, loading: false, error: null };
 
@@ -5446,9 +5450,9 @@ function swapToCampusGLB(gltf){
   if (INITIAL_MODEL_MODE === 'reconstructed') loadRecon();
 }
 
-function prepareReconRoot(scene){
-  scene.name = 'CampusReconstructed';
-  scene.traverse(o => {
+function prepareReconRoot(reconScene){
+  reconScene.name = 'CampusReconstructed';
+  reconScene.traverse(o => {
     if (!o.isMesh) return;
     o.castShadow = true;
     o.receiveShadow = true;
@@ -5461,6 +5465,59 @@ function prepareReconRoot(scene){
       m.needsUpdate = true;
     });
   });
+  if (!RECON_GROUND){
+    RECON_GROUND = new THREE.Mesh(
+      new THREE.PlaneGeometry(4000, 4000),
+      new THREE.ShadowMaterial({ opacity: 0.22 })
+    );
+    RECON_GROUND.rotation.x = -Math.PI / 2;
+    RECON_GROUND.receiveShadow = true;
+    RECON_GROUND.visible = false;
+    scene.add(RECON_GROUND);
+  }
+}
+
+function frameReconModel(){
+  if (!RECON_ROOT || !controls) return;
+  const box = new THREE.Box3().setFromObject(RECON_ROOT);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const maxSize = Math.max(size.x, size.y, size.z);
+  if (!Number.isFinite(maxSize) || maxSize <= 0) return;
+  RECON_CAMERA_STATE = {
+    position: camera.position.clone(),
+    target: controls.target.clone(),
+    near: camera.near,
+    far: camera.far,
+  };
+  const direction = new THREE.Vector3(1, 0.65, 1).normalize();
+  const focusCenter = center.clone();
+  focusCenter.y -= size.y * 0.22;
+  controls.target.copy(focusCenter);
+  camera.position.copy(focusCenter).addScaledVector(direction, maxSize * 1.80);
+  camera.near = Math.max(0.1, maxSize / 10000);
+  camera.far = Math.max(5000, maxSize * 20);
+  camera.updateProjectionMatrix();
+  controls.update();
+  if (RECON_GROUND){
+    RECON_GROUND.position.set(center.x, box.min.y - maxSize * 0.002, center.z);
+    RECON_GROUND.visible = true;
+  }
+}
+
+function restoreReconView(){
+  for (const [object, visible] of RECON_HIDDEN_ROOTS) object.visible = visible;
+  RECON_HIDDEN_ROOTS = [];
+  if (RECON_CAMERA_STATE){
+    camera.position.copy(RECON_CAMERA_STATE.position);
+    controls.target.copy(RECON_CAMERA_STATE.target);
+    camera.near = RECON_CAMERA_STATE.near;
+    camera.far = RECON_CAMERA_STATE.far;
+    camera.updateProjectionMatrix();
+    controls.update();
+    RECON_CAMERA_STATE = null;
+  }
+  if (RECON_GROUND) RECON_GROUND.visible = false;
 }
 
 function loadRecon(){
@@ -5501,6 +5558,8 @@ function setModelMode(mode){
   if (mode === 'glb' && GLB_NODES.size === 0) return false;
   if (mode === 'reconstructed' && !RECON_ROOT) return false;
 
+  const previousMode = MODEL_MODE;
+  if (previousMode === 'reconstructed' && mode !== 'reconstructed') restoreReconView();
   resetExpandState();
   if (interior.active) exitInterior();
   if (mode === 'reconstructed' && sandbox.on) setEdit(false);
@@ -5531,7 +5590,16 @@ function setModelMode(mode){
     if (mode === 'reconstructed' && !RECON_ROOT.parent) root.add(RECON_ROOT);
     RECON_ROOT.visible = mode === 'reconstructed';
   }
+  if (mode === 'reconstructed' && previousMode !== 'reconstructed'){
+    RECON_HIDDEN_ROOTS = root.children.filter(object => object !== RECON_ROOT).map(object => [object, object.visible]);
+    for (const [object] of RECON_HIDDEN_ROOTS) object.visible = false;
+    frameReconModel();
+    selBox.visible = false;
+  }
   labelGroup.visible = mode !== 'reconstructed';
+  const legend = document.getElementById('legend');
+  if (legend) legend.style.display = mode === 'reconstructed' ? 'none' : '';
+  document.body.classList.toggle('recon-mode', mode === 'reconstructed');
   buildingObjs.length = 0;
   if (mode !== 'reconstructed'){
     for (const e of REG.values()) if (e.obj) buildingObjs.push(e.obj);

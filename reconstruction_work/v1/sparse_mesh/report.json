@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "source": "v1",
+  "model": "/workspace/reconstruction_work/v1/sparse/sparse/0",
+  "model_sha256": {
+    "cameras.bin": "ef3f99142d7814948a397ea96ceb6812cf3f461b39e53328a2012c4f209360c4",
+    "images.bin": "60c7589ba6e1d8b96929286901f6e81171efb3caf09be88ac2e61e8e91c7b8d3",
+    "points3D.bin": "cf5e7f3ac8a3b2e18861872120f395733b7cb17ff8158de99000d6d577cedabe"
+  },
+  "output": "/workspace/reconstruction_work/v1/sparse_mesh/reconstructed.glb",
+  "output_sha256": "69b518df52d0a58f2a9e41798b4aad6b19f66de29cf3b125ddb9dec7c367c34b",
+  "size_bytes": 8400396,
+  "settings": {
+    "poisson_depth": 10,
+    "normal_neighbors": 20,
+    "outlier_distance_percentile": 99.5,
+    "outlier_distance_multiplier": 1.1
+  },
+  "input_points": 34496,
+  "removed_outliers": 21,
+  "mesh_points": 34475,
+  "metrics": {
+    "mesh_count": 1,
+    "vertex_count": 209357,
+    "face_count": 420806,
+    "bounds_min": [
+      -10.136524200439453,
+      -6.912405014038086,
+      -1.0831581354141235
+    ],
+    "bounds_max": [
+      3.565249443054199,
+      3.041057586669922,
+      11.038895606994629
+    ],
+    "bounds_extent": [
+      13.701773643493652,
+      9.953462600708008,
+      12.122053742408752
+    ],
+    "finite_vertices": true
+  }
+}

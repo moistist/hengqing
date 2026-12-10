@@ -9,13 +9,13 @@
     "face_indices": true,
     "sha256_computed": true
   },
-  "size_bytes": 7168824,
-  "sha256": "26e3a514a1062bffcd1e07a87a486468fd94a66d5d3f35b2ce2686c9f74ccc3b",
+  "size_bytes": 14249548,
+  "sha256": "90840a720de2b0dc967c23be12597c015d042c28f4a228aa239a30c7a47c4506",
   "container": {
     "magic": "glTF",
     "version": 2,
-    "declared_length": 7168824,
-    "actual_length": 7168824,
+    "declared_length": 14249548,
+    "actual_length": 14249548,
     "json_chunk_type": 1313821514,
     "asset": {
       "version": "2.0",
@@ -24,27 +24,27 @@
     "mesh_count": 2,
     "accessor_count": 6,
     "bin_chunk_type": 5130562,
-    "bin_chunk_length": 7166604,
+    "bin_chunk_length": 14247320,
     "chunk_count": 2
   },
   "metrics": {
     "mesh_count": 2,
-    "vertex_count": 179445,
-    "face_count": 357957,
+    "vertex_count": 355052,
+    "face_count": 713874,
     "bounds_min": [
-      -119.97450638320487,
+      -124.0504619995279,
       0.0,
-      -104.31148098370497
+      -111.81695385548134
     ],
     "bounds_max": [
-      93.92894363906424,
-      213.9034500222691,
-      77.13148449322645
+      98.00489925538727,
+      222.7725680716149,
+      84.63695736500283
     ],
     "bounds_extent": [
-      213.9034500222691,
-      213.9034500222691,
-      181.44296547693142
+      222.05536125491517,
+      222.7725680716149,
+      196.45391122048417
     ],
     "finite_vertices": true
   },

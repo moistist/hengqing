@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "status": "success",
-  "generated_at_utc": "2026-12-10T02:49:10.214726+00:00",
+  "generated_at_utc": "2026-12-10T03:30:59.913988+00:00",
   "output": "/workspace/campus_reconstructed.glb",
-  "sha256": "26e3a514a1062bffcd1e07a87a486468fd94a66d5d3f35b2ce2686c9f74ccc3b",
-  "size_bytes": 7168824,
+  "sha256": "90840a720de2b0dc967c23be12597c015d042c28f4a228aa239a30c7a47c4506",
+  "size_bytes": 14249548,
   "source_count": 2,
   "models": [
     {
       "source": "v1",
       "input": "/workspace/reconstruction_work/v1/aligned.glb",
-      "input_sha256": "498a03dcc033f909e190edaf23b8029fcdeb0be3b16189e0fd88336d7b699815",
+      "input_sha256": "ba79ae9a2deee2ed72c12e9dcbf10bf50a1c7c1e88215fb41b1a17d0d6e95d4d",
       "alignment_report": "/workspace/reconstruction_work/v1/aligned_alignment.json",
       "alignment": {
         "schema_version": 1,
@@ -179,45 +179,45 @@
       },
       "metrics": {
         "mesh_count": 1,
-        "vertex_count": 90350,
-        "face_count": 180262,
+        "vertex_count": 209357,
+        "face_count": 420806,
         "bounds_min": [
-          -119.97450638320487,
+          -124.0504619995279,
           0.0,
-          -88.4464476295655
+          -111.81695385548134
         ],
         "bounds_max": [
-          93.92894363906424,
-          213.9034500222691,
-          61.26645113908697
+          98.00489925538727,
+          161.30902400267257,
+          84.63695736500283
         ],
         "bounds_extent": [
-          213.9034500222691,
-          213.9034500222691,
-          149.71289876865245
+          222.05536125491517,
+          161.30902400267257,
+          196.45391122048417
         ],
         "finite_vertices": true
       },
       "bounds": {
         "min": [
-          -119.97450638320487,
+          -124.0504619995279,
           0.0,
-          -88.4464476295655
+          -111.81695385548134
         ],
         "max": [
-          93.92894363906424,
-          213.9034500222691,
-          61.26645113908697
+          98.00489925538727,
+          161.30902400267257,
+          84.63695736500283
         ],
         "extent": [
-          213.9034500222691,
-          213.9034500222691,
-          149.71289876865245
+          222.05536125491517,
+          161.30902400267257,
+          196.45391122048417
         ],
         "center": [
           -13.022781372070312,
-          106.95172501113456,
-          -13.589998245239265
+          80.65451200133629,
+          -13.589998245239258
         ],
         "diagonal": 337.52529374933005
       }
@@ -225,7 +225,7 @@
     {
       "source": "v2",
       "input": "/workspace/reconstruction_work/v2/aligned.glb",
-      "input_sha256": "c83ca17c2864eccf342f61e1c6e24fedf5a600b8a22cb804f650e4f10afd0a1e",
+      "input_sha256": "8689d4fb480c7ae561f00597f38732c9ff266a5745cd4510787f5ae823f1cd91",
       "alignment_report": "/workspace/reconstruction_work/v2/aligned_alignment.json",
       "alignment": {
         "schema_version": 1,
@@ -394,44 +394,44 @@
       },
       "metrics": {
         "mesh_count": 1,
-        "vertex_count": 89095,
-        "face_count": 177695,
+        "vertex_count": 145695,
+        "face_count": 293068,
         "bounds_min": [
-          -116.9159596332992,
+          -97.89221189602547,
           0.0,
-          -104.31148098370497
+          -107.77654968108311
         ],
         "bounds_max": [
-          90.87039688915857,
-          194.49062764727427,
-          77.13148449322645
+          71.84664915188483,
+          222.7725680716149,
+          80.5965531906046
         ],
         "bounds_extent": [
-          207.78635652245777,
-          194.49062764727427,
-          181.44296547693142
+          169.7388610479103,
+          222.7725680716149,
+          188.3731028716877
         ],
         "finite_vertices": true
       },
       "bounds": {
         "min": [
-          -116.9159596332992,
+          -97.89221189602547,
           0.0,
-          -104.31148098370497
+          -107.77654968108311
         ],
         "max": [
-          90.87039688915857,
-          194.49062764727427,
-          77.13148449322645
+          71.84664915188483,
+          222.7725680716149,
+          80.5965531906046
         ],
         "extent": [
-          207.78635652245777,
-          194.49062764727427,
-          181.44296547693142
+          169.7388610479103,
+          222.7725680716149,
+          188.3731028716877
         ],
         "center": [
-          -13.022781372070312,
-          97.24531382363713,
+          -13.02278137207032,
+          111.38628403580745,
           -13.589998245239258
         ],
         "diagonal": 337.52529374933005
@@ -489,47 +489,47 @@
   "combined": {
     "metrics": {
       "mesh_count": 2,
-      "vertex_count": 179445,
-      "face_count": 357957,
+      "vertex_count": 355052,
+      "face_count": 713874,
       "bounds_min": [
-        -119.97450638320487,
+        -124.0504619995279,
         0.0,
-        -104.31148098370497
+        -111.81695385548134
       ],
       "bounds_max": [
-        93.92894363906424,
-        213.9034500222691,
-        77.13148449322645
+        98.00489925538727,
+        222.7725680716149,
+        84.63695736500283
       ],
       "bounds_extent": [
-        213.9034500222691,
-        213.9034500222691,
-        181.44296547693142
+        222.05536125491517,
+        222.7725680716149,
+        196.45391122048417
       ],
       "finite_vertices": true
     },
     "bounds": {
       "min": [
-        -119.97450638320487,
+        -124.0504619995279,
         0.0,
-        -104.31148098370497
+        -111.81695385548134
       ],
       "max": [
-        93.92894363906424,
-        213.9034500222691,
-        77.13148449322645
+        98.00489925538727,
+        222.7725680716149,
+        84.63695736500283
       ],
       "extent": [
-        213.9034500222691,
-        213.9034500222691,
-        181.44296547693142
+        222.05536125491517,
+        222.7725680716149,
+        196.45391122048417
       ],
       "center": [
         -13.022781372070312,
-        106.95172501113456,
+        111.38628403580745,
         -13.589998245239258
       ],
-      "diagonal": 352.74767410136343
+      "diagonal": 370.8508322507839
     },
     "alignment": "Each input was independently aligned to reference full bounds; meshes were merged without another transform."
   },
@@ -544,5 +544,46 @@
       "trimesh": "5.2.2"
     },
     "threads": 2
+  },
+  "pipeline": {
+    "mode": "full",
+    "threads": 2,
+    "resume_enabled": true,
+    "max_frames_per_video": 60,
+    "mesh_source": "sparse",
+    "poisson_depth": 10,
+    "stage_reports": {
+      "v1_frames": "/workspace/reconstruction_work/v1/frames/selection.json",
+      "v1_sparse": "/workspace/reconstruction_work/v1/sparse/report.json",
+      "v1_mesh": "/workspace/reconstruction_work/v1/sparse_mesh/report.json",
+      "v1_alignment": "/workspace/reconstruction_work/v1/alignment.json",
+      "v2_frames": "/workspace/reconstruction_work/v2/frames/selection.json",
+      "v2_sparse": "/workspace/reconstruction_work/v2/sparse/report.json",
+      "v2_mesh": "/workspace/reconstruction_work/v2/sparse_mesh/report.json",
+      "v2_alignment": "/workspace/reconstruction_work/v2/alignment.json"
+    },
+    "source_videos": [
+      {
+        "source": "v1",
+        "video": "/workspace/source_videos/VID20261129175931.mp4",
+        "sha256": "35cfaa341f7977cf1b060e923c2683db2e3a8391c1ee0f8ed1f593f982842e5c"
+      },
+      {
+        "source": "v2",
+        "video": "/workspace/source_videos/VID20261203175322.mp4",
+        "sha256": "0b3d9758a2c6fe3cf0e38dabce2de4c6c571e0dd60b8612892699876297f1b3c"
+      }
+    ],
+    "validation": {
+      "status": "success",
+      "report": "/workspace/validation.json",
+      "sha256": "90840a720de2b0dc967c23be12597c015d042c28f4a228aa239a30c7a47c4506"
+    },
+    "preview": {
+      "path": "/workspace/campus_preview.png",
+      "sha256": "d89810392f7bc884e92c5ce7e76282c7fcc7845f48ef9571c2bf1392338ff0cc",
+      "width": 1280,
+      "height": 800
+    }
   }
 }
