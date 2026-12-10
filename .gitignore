@@ -18,6 +18,8 @@ reconstruction_work/**/frames/
 reconstruction_work/**/undistorted/
 reconstruction_work/**/attempts/
 reconstruction_work/joint/sparse/database.db
+reconstruction_work/**/database.db-wal
+reconstruction_work/**/database.db-shm
 reconstruction_work/**/*.ply
 reconstruction_work/models/
 reconstruction_work/smoke/
