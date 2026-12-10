@@ -15,6 +15,7 @@ import numpy as np
 import onnxruntime as ort
 import pycolmap
 import trimesh
+from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
 
 from common import bounds_record, configure_threads, read_json, scene_metrics, sha256_file, write_json
@@ -206,7 +207,7 @@ def sparse_observations(
     depth: np.ndarray,
     rng: np.random.Generator,
     limit: int = 12000,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     coordinates: list[np.ndarray] = []
     inverse_depths: list[float] = []
     camera_depths: list[float] = []
@@ -222,7 +223,7 @@ def sparse_observations(
         inverse_depths.append(1.0 / camera_point[2])
         camera_depths.append(camera_point[2])
     if not coordinates:
-        return np.empty((0, 2)), np.empty(0), np.empty(0)
+        return np.empty((0, 2)), np.empty(0), np.empty(0), np.empty((0, 2))
     coordinates = np.asarray(coordinates)
     inverse_depths = np.asarray(inverse_depths)
     camera_depths = np.asarray(camera_depths)
@@ -233,7 +234,7 @@ def sparse_observations(
         camera_depths = camera_depths[indices]
     sampled_depth = sample_bilinear(depth, coordinates)[:, 0]
     valid = np.isfinite(sampled_depth) & np.isfinite(inverse_depths)
-    return sampled_depth[valid], inverse_depths[valid], camera_depths[valid]
+    return sampled_depth[valid], inverse_depths[valid], camera_depths[valid], coordinates[valid]
 
 
 def fit_inverse_depth(
@@ -318,16 +319,7 @@ def apply_depth_fit(relative_depth: np.ndarray, fit: dict[str, Any]) -> np.ndarr
     )
 
 
-def conservative_valid_mask(
-    image_rgb: np.ndarray,
-    metric_depth: np.ndarray,
-    camera_depths: np.ndarray,
-) -> tuple[np.ndarray, dict[str, int]]:
-    valid = np.isfinite(metric_depth) & (metric_depth > 0)
-    if len(camera_depths):
-        near = max(0.05, float(np.percentile(camera_depths, 1)) * 0.2)
-        far = max(near * 2.0, float(np.percentile(camera_depths, 99)) * 8.0)
-        valid &= (metric_depth >= near) & (metric_depth <= far)
+def sky_like_mask(image_rgb: np.ndarray) -> np.ndarray:
     hsv = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2HSV)
     red = image_rgb[:, :, 0].astype(np.float32)
     green = image_rgb[:, :, 1].astype(np.float32)
@@ -340,6 +332,20 @@ def conservative_valid_mask(
         & (hsv[:upper, :, 1] < 100)
         & (hsv[:upper, :, 2] > 130)
     )
+    return sky
+
+
+def conservative_valid_mask(
+    image_rgb: np.ndarray,
+    metric_depth: np.ndarray,
+    camera_depths: np.ndarray,
+) -> tuple[np.ndarray, dict[str, int]]:
+    valid = np.isfinite(metric_depth) & (metric_depth > 0)
+    if len(camera_depths):
+        near = max(0.05, float(np.percentile(camera_depths, 1)) * 0.2)
+        far = max(near * 2.0, float(np.percentile(camera_depths, 99)) * 8.0)
+        valid &= (metric_depth >= near) & (metric_depth <= far)
+    sky = sky_like_mask(image_rgb)
     valid &= ~sky
     border = 2
     valid[:border, :] = False
@@ -347,6 +353,93 @@ def conservative_valid_mask(
     valid[:, :border] = False
     valid[:, -border:] = False
     return valid, {"invalid_or_range": int((~np.isfinite(metric_depth)).sum()), "sky_like": int(sky.sum())}
+
+
+def sparse_guided_samples(
+    image_rgb: np.ndarray,
+    coordinates: np.ndarray,
+    camera_depths: np.ndarray,
+    camera: pycolmap.Camera,
+    max_points_per_view: int,
+    rng: np.random.Generator,
+    base_stride: int = 6,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, int]]:
+    height, width = image_rgb.shape[:2]
+    empty = (
+        np.empty(0, dtype=np.int64),
+        np.empty(0, dtype=np.int64),
+        np.empty(0, dtype=np.float64),
+        np.empty((0, 3), dtype=np.float32),
+    )
+    valid_observations = np.isfinite(camera_depths) & (camera_depths > 0.05)
+    coordinates = coordinates[valid_observations]
+    camera_depths = camera_depths[valid_observations]
+    if len(coordinates) < 4:
+        return (*empty, {"sparse_observations": int(len(coordinates)), "valid_pixels": 0})
+
+    stride = max(base_stride, int(math.ceil(math.sqrt(height * width / max_points_per_view))))
+    grid_rows = np.arange(0, height, stride, dtype=np.int64)
+    grid_columns = np.arange(0, width, stride, dtype=np.int64)
+    rows_grid, columns_grid = np.meshgrid(grid_rows, grid_columns, indexing="ij")
+    rows = rows_grid.ravel()
+    columns = columns_grid.ravel()
+    pixels = np.column_stack((columns, rows))
+    neighbors = min(4, len(coordinates))
+    distances, indices = cKDTree(coordinates).query(pixels, k=neighbors, workers=1)
+    if neighbors == 1:
+        distances = distances[:, None]
+        indices = indices[:, None]
+    weights = 1.0 / (distances + 1.0)
+    depths = np.sum(weights * camera_depths[indices], axis=1) / np.sum(weights, axis=1)
+    sky = sky_like_mask(image_rgb)[rows, columns]
+    max_distance = max(24.0, 0.08 * math.hypot(width, height))
+    valid = (
+        np.isfinite(depths)
+        & (depths > 0.05)
+        & (distances[:, 0] <= max_distance)
+        & ~sky
+    )
+    rows = rows[valid]
+    columns = columns[valid]
+    depths = depths[valid]
+    if len(rows) > max_points_per_view:
+        chosen = rng.choice(len(rows), max_points_per_view, replace=False)
+        rows = rows[chosen]
+        columns = columns[chosen]
+        depths = depths[chosen]
+    counts = {
+        "sparse_observations": int(len(coordinates)),
+        "valid_pixels": int(len(rows)),
+        "sky_like": int(sky.sum()),
+        "far_from_sparse": int((distances[:, 0] > max_distance).sum()),
+        "sample_stride": int(stride),
+        "max_sparse_distance_px": float(max_distance),
+    }
+    if len(rows) < 20:
+        return (*empty, counts)
+
+    unique_rows, row_inverse = np.unique(rows, return_inverse=True)
+    unique_columns, column_inverse = np.unique(columns, return_inverse=True)
+    depth_grid = np.full((len(unique_rows), len(unique_columns)), np.nan, dtype=np.float32)
+    depth_grid[row_inverse, column_inverse] = depths
+    if np.isnan(depth_grid).any():
+        nearest = distance_transform_edt(np.isnan(depth_grid), return_distances=False, return_indices=True)
+        depth_grid = depth_grid[tuple(nearest)]
+    if depth_grid.shape[0] >= 2 and depth_grid.shape[1] >= 2:
+        gradient_y, gradient_x = np.gradient(depth_grid)
+        calibration = np.asarray(camera.calibration_matrix(), dtype=np.float64)
+        fx, fy = calibration[0, 0], calibration[1, 1]
+        normals = np.column_stack(
+            (
+                -gradient_x[row_inverse, column_inverse] / fx,
+                -gradient_y[row_inverse, column_inverse] / fy,
+                np.ones(len(rows)),
+            )
+        )
+        normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-8)
+    else:
+        normals = np.tile(np.asarray([0.0, 0.0, 1.0]), (len(rows), 1))
+    return rows, columns, depths.astype(np.float64), normals.astype(np.float32), counts
 
 
 def depth_normals(depth: np.ndarray, valid: np.ndarray) -> np.ndarray:
@@ -531,35 +624,57 @@ def main() -> None:
         if image_rgb.shape[1] != camera.width or image_rgb.shape[0] != camera.height:
             image_rgb = cv2.resize(image_rgb, (camera.width, camera.height), interpolation=cv2.INTER_AREA)
         relative_depth = predict_relative_depth(session, image_rgb, input_size)
-        samples_x, samples_y, camera_depths = sparse_observations(reconstruction, image, relative_depth, rng)
+        samples_x, samples_y, camera_depths, coordinates = sparse_observations(reconstruction, image, relative_depth, rng)
         fit = fit_inverse_depth(samples_x, samples_y, rng)
         if fit is None:
-            view_reports.append({"image": image.name, "status": "insufficient_depth_fit", "samples": int(len(samples_x))})
-            continue
-        inverse_depth = apply_depth_fit(relative_depth, fit)
-        with np.errstate(divide="ignore", invalid="ignore"):
-            metric_depth = 1.0 / inverse_depth
-        valid, mask_counts = conservative_valid_mask(image_rgb, metric_depth, camera_depths)
-        stride = max(args.sample_stride, int(math.ceil(math.sqrt(max(1, int(valid.sum())) / args.max_points_per_view))))
-        rows, columns = np.nonzero(valid[::stride, ::stride])
-        rows = rows * stride
-        columns = columns * stride
-        if len(rows) > args.max_points_per_view:
-            chosen = rng.choice(len(rows), args.max_points_per_view, replace=False)
-            rows, columns = rows[chosen], columns[chosen]
-        if len(rows) < 20:
-            view_reports.append({"image": image.name, "status": "too_few_valid_pixels", **mask_counts})
-            continue
+            rows, columns, sampled_depth, normals_cam, mask_counts = sparse_guided_samples(
+                image_rgb,
+                coordinates,
+                camera_depths,
+                camera,
+                args.max_points_per_view,
+                rng,
+                args.sample_stride,
+            )
+            method = "sparse_guided_nearest_depth"
+            if len(rows) < 20:
+                view_reports.append(
+                    {
+                        "image": image.name,
+                        "status": "insufficient_sparse_guidance",
+                        "method": method,
+                        "samples": int(len(samples_x)),
+                        **mask_counts,
+                    }
+                )
+                continue
+        else:
+            inverse_depth = apply_depth_fit(relative_depth, fit)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                metric_depth = 1.0 / inverse_depth
+            valid, mask_counts = conservative_valid_mask(image_rgb, metric_depth, camera_depths)
+            stride = max(args.sample_stride, int(math.ceil(math.sqrt(max(1, int(valid.sum())) / args.max_points_per_view))))
+            rows, columns = np.nonzero(valid[::stride, ::stride])
+            rows = rows * stride
+            columns = columns * stride
+            if len(rows) > args.max_points_per_view:
+                chosen = rng.choice(len(rows), args.max_points_per_view, replace=False)
+                rows = rows[chosen]
+                columns = columns[chosen]
+            if len(rows) < 20:
+                view_reports.append({"image": image.name, "status": "too_few_valid_pixels", **mask_counts})
+                continue
+            sampled_depth = metric_depth[rows, columns].astype(np.float64)
+            normals_cam = depth_normals(metric_depth, valid)[rows, columns]
+            method = "relative_depth_ransac"
 
         calibration = np.asarray(camera.calibration_matrix(), dtype=np.float64)
         fx, fy = calibration[0, 0], calibration[1, 1]
         cx, cy = calibration[0, 2], calibration[1, 2]
-        sampled_depth = metric_depth[rows, columns].astype(np.float64)
         rays = np.column_stack(((columns - cx) / fx, (rows - cy) / fy, np.ones(len(rows))))
         camera_points = rays * sampled_depth[:, None]
         pose = np.asarray(image.cam_from_world().matrix(), dtype=np.float64)
         world_points = (camera_points - pose[:, 3]) @ pose[:, :3]
-        normals_cam = depth_normals(metric_depth, valid)[rows, columns]
         world_normals = normals_cam @ pose[:, :3]
         normal_lengths = np.linalg.norm(world_normals, axis=1)
         world_normals /= np.maximum(normal_lengths[:, None], 1e-8)
@@ -570,15 +685,16 @@ def main() -> None:
             {
                 "image": image.name,
                 "status": "ok",
+                "method": method,
                 "fit": fit,
-                "sample_stride": stride,
+                "sample_stride": mask_counts.get("sample_stride"),
                 "backprojected_points": int(len(rows)),
                 "mask": mask_counts,
                 "observed_depth_min": float(camera_depths.min()) if len(camera_depths) else None,
                 "observed_depth_max": float(camera_depths.max()) if len(camera_depths) else None,
             }
         )
-        print(f"[{view_index + 1}/{len(registered)}] {image.name}: {len(rows)} points", flush=True)
+        print(f"[{view_index + 1}/{len(registered)}] {image.name}: {len(rows)} points ({method})", flush=True)
 
     successful_views = sum(report["status"] == "ok" for report in view_reports)
     if not point_blocks:
