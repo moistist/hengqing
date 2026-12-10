@@ -56,7 +56,7 @@ def main() -> None:
     manifest_path = args.manifest.resolve() if args.manifest else out / "manifest.json"
     records = [source_record(label, path) for label, path in zip(args.source, args.selection)]
     expected_selection = out / "selection.json"
-    if manifest_path.is_file() and expected_selection.is_file():
+    if not args.force and manifest_path.is_file() and expected_selection.is_file():
         try:
             previous = read_json(manifest_path)
             previous_sources = previous.get("sources", [])
