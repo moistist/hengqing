@@ -134,7 +134,7 @@ python3 reconstruction/run_pipeline.py --work-root /workspace/reconstruction_wor
 - `campus_preview.png`：1280×800 的确定性 CPU 等轴预览图
 - `validation.json`：GLB 结构、主连通组件、悬浮碎块、退化面、接地与参考尺度校验
 
-`reconstruction_work/joint/` 保存联合抽帧清单、稀疏模型、网格、对齐报告和四视图预览；关键二进制文件由 Git LFS 跟踪，抽帧图片、数据库、点云和日志可重新生成。候选模型默认只写入 `reconstruction_work/joint/final/`，必须显式加 `--publish` 才会替换网站正式文件。每个阶段完成后应提交并推送检查点，避免容器失效导致重复计算。重建仅提供相对尺度，未做物理标定；稀疏 Poisson 表面仍可能保留噪声、孔洞和细节损失。
+`reconstruction_work/joint/` 保存联合抽帧清单、稀疏模型、COLMAP 数据库、网格、对齐报告和四视图预览；关键二进制文件由 Git LFS 跟踪，抽帧图片、点云和日志可重新生成。候选模型默认只写入 `reconstruction_work/joint/final/`，必须显式加 `--publish` 才会替换网站正式文件。每个阶段完成后应提交并推送检查点，避免容器失效导致重复计算。重建仅提供相对尺度，未做物理标定；稀疏 Poisson 表面仍可能保留噪声、孔洞和细节损失。
 
 ## 包体积策略
 
